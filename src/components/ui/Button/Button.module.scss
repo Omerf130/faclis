@@ -1,0 +1,81 @@
+@use "../../../styles/mixins" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity var(--transition-fast);
+  white-space: nowrap;
+  @include focus-visible;
+
+  &:disabled,
+  &[data-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.primary {
+  background: linear-gradient(135deg, #2bc474 0%, #39e58c 100%);
+  color: #071810;
+  border-color: rgb(57 229 140 / 0.45);
+  box-shadow: 0 4px 18px rgb(57 229 140 / 0.2);
+
+  &:not(:disabled):not([data-disabled="true"]):hover {
+    box-shadow: 0 6px 22px rgb(57 229 140 / 0.32);
+  }
+}
+
+.secondary {
+  background: var(--color-bg-surface-raised);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+
+  &:not(:disabled):not([data-disabled="true"]):hover {
+    border-color: rgb(91 156 255 / 0.45);
+    background: #1e2d42;
+  }
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-color: transparent;
+
+  &:not(:disabled):not([data-disabled="true"]):hover {
+    color: var(--color-text-primary);
+    background: rgb(255 255 255 / 0.04);
+  }
+}
+
+.sm {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  font-size: 13px;
+}
+
+.md {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  font-size: 14px;
+}
+
+.lg {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font-size: 15px;
+}
+
+.fullWidth {
+  width: 100%;
+}

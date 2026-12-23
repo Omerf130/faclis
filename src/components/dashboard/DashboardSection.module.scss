@@ -1,0 +1,36 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.link {
+  font-size: 12px;
+  color: var(--color-accent-emerald);
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

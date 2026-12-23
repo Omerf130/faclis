@@ -1,0 +1,163 @@
+@use "../../../styles/mixins" as *;
+
+.card {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.amount {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  @include text-direction-ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.subtext {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.35;
+}
+
+.glow {
+  position: absolute;
+  inset-inline-end: -20%;
+  top: -40%;
+  width: 60%;
+  height: 80%;
+  pointer-events: none;
+  opacity: 0.35;
+  filter: blur(40px);
+}
+
+.income .icon {
+  color: var(--color-income);
+  background: rgb(57 229 140 / 0.1);
+  border-color: rgb(57 229 140 / 0.22);
+}
+
+.expense .icon {
+  color: var(--color-expense);
+  background: rgb(255 98 125 / 0.1);
+  border-color: rgb(255 98 125 / 0.22);
+}
+
+.savings .icon {
+  color: var(--color-savings);
+  background: rgb(73 181 255 / 0.1);
+  border-color: rgb(73 181 255 / 0.22);
+}
+
+.investment .icon {
+  color: var(--color-investment);
+  background: rgb(183 121 255 / 0.1);
+  border-color: rgb(183 121 255 / 0.22);
+}
+
+.income .amount {
+  color: var(--color-income);
+}
+
+.expense .amount {
+  color: var(--color-expense);
+}
+
+.savings .amount {
+  color: var(--color-savings);
+}
+
+.investment .amount {
+  color: var(--color-investment);
+}
+
+.income .glow {
+  background: var(--color-income);
+}
+
+.expense .glow {
+  background: var(--color-expense);
+}
+
+.savings .glow {
+  background: var(--color-savings);
+}
+
+.investment .glow {
+  background: var(--color-investment);
+}
+
+.compact .inner {
+  gap: 2px;
+}
+
+.compact .icon {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+}
+
+.compact .icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.compact .label {
+  font-size: 11px;
+}
+
+.compact .amount {
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  margin-top: 2px;
+}
+
+.compact .subtext {
+  font-size: 10px;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.compact .glow {
+  opacity: 0.18;
+}
+
+.compact .header {
+  margin-bottom: 0;
+}

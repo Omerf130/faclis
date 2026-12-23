@@ -1,0 +1,472 @@
+@use "../../styles/mixins" as *;
+
+$layout-wide: 1200px;
+
+.dashboard {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+}
+
+.hero {
+  order: 0;
+}
+
+.balanceCard {
+  order: 1;
+}
+
+.weeklyCard {
+  order: 2;
+}
+
+.metrics {
+  order: 3;
+}
+
+.monthlyBudget,
+.barsSection,
+.donutSection,
+.trendSection,
+.recentSection,
+.recurringSection {
+  order: 4;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 600;
+}
+
+.greetingIcon {
+  color: var(--color-accent-emerald);
+}
+
+.heroSub {
+  margin: var(--space-1) 0 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.balanceCard {
+  position: relative;
+  overflow: hidden;
+  border-color: rgb(57 229 140 / 0.28);
+  background: linear-gradient(
+    145deg,
+    rgb(18 42 32 / 0.82) 0%,
+    rgb(14 24 36 / 0.96) 100%
+  );
+  height: 100%;
+}
+
+.balanceGlow {
+  position: absolute;
+  inset-inline-start: -5%;
+  top: -45%;
+  width: 50%;
+  height: 110%;
+  background: radial-gradient(circle, rgb(57 229 140 / 0.18), transparent 72%);
+  pointer-events: none;
+}
+
+.balanceInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.balanceLabel {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.balanceAmount {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.5vw, 2.1rem);
+  font-weight: 700;
+  color: var(--color-accent-emerald);
+  letter-spacing: -0.03em;
+  @include text-direction-ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.balanceNegative {
+  color: var(--color-expense);
+}
+
+.balanceMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.balanceDelta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.weeklyCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+}
+
+.weeklyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.weeklyTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.weeklyStatus {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.weekly_warning .weeklyStatus {
+  border-color: rgb(245 158 11 / 0.45);
+  color: var(--color-warning);
+}
+
+.weekly_utilized .weeklyStatus,
+.weekly_exceeded .weeklyStatus {
+  border-color: rgb(255 98 125 / 0.4);
+  color: var(--color-expense);
+}
+
+.weeklyHero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.weeklyRemainingLabel {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.weeklyRemainingAmount {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 1.85rem);
+  font-weight: 700;
+  color: var(--color-accent-emerald);
+  @include text-direction-ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.weeklyRange {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.weeklyStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+
+  dt {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    margin-bottom: 1px;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    @include text-direction-ltr;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.weeklyEmpty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.negative {
+  color: var(--color-expense);
+}
+
+.progressTrack {
+  height: 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.07);
+  overflow: hidden;
+}
+
+.progressCompact {
+  height: 5px;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent-emerald);
+  transition: width 220ms ease;
+}
+
+.progress_normal .progressFill {
+  background: var(--color-accent-emerald);
+}
+
+.progress_warning .progressFill {
+  background: var(--color-warning);
+}
+
+.progress_reached .progressFill,
+.progress_utilized .progressFill {
+  background: var(--color-expense);
+}
+
+.progress_exceeded .progressFill {
+  background: linear-gradient(90deg, var(--color-expense), #ff9aa8);
+}
+
+.budgetList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.budgetRowHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1);
+  font-size: 12px;
+}
+
+.budgetRowTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 500;
+}
+
+.budgetRowMeta {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  @include text-direction-ltr;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  @include text-direction-ltr;
+  white-space: nowrap;
+}
+
+.recurringList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.recurringItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 12px;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.05);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.recurringDate {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.txTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  display: none;
+
+  @include desktop-up {
+    display: table;
+  }
+
+  th {
+    text-align: start;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  td {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.04);
+  }
+}
+
+.txMobileList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  @include desktop-up {
+    display: none;
+  }
+}
+
+.txMobileItem {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.05);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.txMobileMain,
+.txMobileMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.txMobileDesc {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.txMobileMeta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.emptyMonth {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+@media (min-width: $layout-wide) {
+  .dashboard {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: stretch;
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+  }
+
+  .hero {
+    grid-column: 1 / -1;
+  }
+
+  .balanceCard {
+    grid-column: 1 / 5;
+    grid-row: 2;
+  }
+
+  .metrics {
+    grid-column: 5 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+    align-self: stretch;
+  }
+
+  .weeklyCard {
+    grid-column: 1 / 7;
+    grid-row: 3;
+  }
+
+  .monthlyBudget {
+    grid-column: 7 / -1;
+    grid-row: 3;
+  }
+
+  .barsSection {
+    grid-column: 1 / 5;
+    grid-row: 4;
+  }
+
+  .donutSection {
+    grid-column: 5 / 9;
+    grid-row: 4;
+  }
+
+  .trendSection {
+    grid-column: 9 / -1;
+    grid-row: 4;
+  }
+
+  .recentSection {
+    grid-column: 1 / 7;
+    grid-row: 5;
+  }
+
+  .recurringSection {
+    grid-column: 7 / -1;
+    grid-row: 5;
+  }
+}
+
+@include tablet-up {
+  .metrics {
+    gap: var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill {
+    transition: none;
+  }
+}

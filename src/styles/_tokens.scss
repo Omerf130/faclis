@@ -1,0 +1,110 @@
+// Design tokens — CP1 foundation (SCSS variables + CSS custom properties)
+
+$color-bg-primary: #080d18;
+$color-bg-surface: #121c2a;
+$color-bg-surface-raised: #1a2738;
+$color-border: #29384c;
+$color-text-primary: #f1f5f9;
+$color-text-secondary: #94a3b8;
+$color-text-muted: #64748b;
+
+$color-income: #39e58c;
+$color-expense: #ff627d;
+$color-savings: #49b5ff;
+$color-investment: #b779ff;
+$color-warning: #f59e0b;
+$color-accent: #5b9cff;
+$color-accent-emerald: #39e58c;
+$color-accent-emerald-muted: #2bc474;
+
+$sidebar-width: 236px;
+$color-danger: #ff627d;
+
+$font-family-base: var(--font-heebo), "Heebo", system-ui, sans-serif;
+
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+$radius-xl: 18px;
+
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-8: 32px;
+$space-10: 40px;
+$space-12: 48px;
+
+$shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+$shadow-md: 0 4px 24px rgb(0 0 0 / 0.45);
+$shadow-glow-income: 0 0 24px rgb(57 229 140 / 0.12);
+$shadow-glow-expense: 0 0 24px rgb(255 98 125 / 0.1);
+
+$transition-fast: 150ms ease;
+$transition-base: 220ms ease;
+
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1440px;
+
+$topbar-height: 64px;
+$topbar-height-mobile: 56px;
+$z-sidebar: 40;
+$z-topbar: 50;
+$z-drawer: 60;
+$z-dialog: 70;
+
+:root {
+  color-scheme: dark;
+
+  --color-bg-primary: #{$color-bg-primary};
+  --color-bg-surface: #{$color-bg-surface};
+  --color-bg-surface-raised: #{$color-bg-surface-raised};
+  --color-border: #{$color-border};
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-muted: #{$color-text-muted};
+
+  --color-income: #{$color-income};
+  --color-expense: #{$color-expense};
+  --color-savings: #{$color-savings};
+  --color-investment: #{$color-investment};
+  --color-warning: #{$color-warning};
+  --color-accent: #{$color-accent};
+  --color-accent-emerald: #{$color-accent-emerald};
+  --color-accent-emerald-muted: #{$color-accent-emerald-muted};
+
+  --shadow-glow-emerald: 0 0 32px rgb(57 229 140 / 0.14);
+
+  --font-family-base: #{$font-family-base};
+
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-xl: #{$radius-xl};
+
+  --space-1: #{$space-1};
+  --space-2: #{$space-2};
+  --space-3: #{$space-3};
+  --space-4: #{$space-4};
+  --space-5: #{$space-5};
+  --space-6: #{$space-6};
+  --space-8: #{$space-8};
+  --space-10: #{$space-10};
+  --space-12: #{$space-12};
+
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+
+  --transition-fast: #{$transition-fast};
+  --transition-base: #{$transition-base};
+
+  --sidebar-width: #{$sidebar-width};
+  --topbar-height: #{$topbar-height};
+  --topbar-height-mobile: #{$topbar-height-mobile};
+
+  --focus-ring: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-accent);
+}

@@ -1,0 +1,35 @@
+.monthSelector {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.periodButton {
+  min-width: 0;
+  padding-inline: var(--space-3);
+}
+
+.periodLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 12rem;
+}
+
+@media (max-width: 479px) {
+  .periodLabel {
+    max-width: 8.5rem;
+    font-size: 13px;
+  }
+}
+
+.hiddenSelect {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

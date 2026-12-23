@@ -1,0 +1,34 @@
+// Self-contained mixins (no @use) so SCSS modules can import safely via load paths.
+
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+
+@mixin focus-visible {
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin text-direction-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

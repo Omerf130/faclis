@@ -1,0 +1,23 @@
+@use "../../styles/mixins" as *;
+
+.wrap {
+  position: fixed;
+  z-index: 35;
+  inset-inline: var(--space-4);
+  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+
+  @include desktop-up {
+    display: none;
+  }
+}
+
+.fab {
+  pointer-events: auto;
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
+  max-width: 100%;
+}

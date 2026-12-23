@@ -1,0 +1,71 @@
+.kindGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.kindBtn {
+  min-height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.kindActive.income {
+  border-color: rgb(57 229 140 / 0.45);
+  background: rgb(57 229 140 / 0.12);
+  color: var(--color-income);
+}
+
+.kindActive.expense {
+  border-color: rgb(255 98 125 / 0.45);
+  background: rgb(255 98 125 / 0.12);
+  color: var(--color-expense);
+}
+
+.kindActive.savings {
+  border-color: rgb(73 181 255 / 0.45);
+  background: rgb(73 181 255 / 0.12);
+  color: var(--color-savings);
+}
+
+.kindActive.investment {
+  border-color: rgb(183 121 255 / 0.45);
+  background: rgb(183 121 255 / 0.12);
+  color: var(--color-investment);
+}
+
+.footerActions {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+.error {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  color: var(--color-expense);
+  background: rgb(255 98 125 / 0.1);
+  border: 1px solid rgb(255 98 125 / 0.22);
+}
+
+.srSummary {
+  margin: var(--space-2) 0 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
