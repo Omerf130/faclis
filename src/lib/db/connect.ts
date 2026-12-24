@@ -1,5 +1,9 @@
 import mongoose from "mongoose";
-import { ConfigError, FACLIS_DB_NAME, getMongoUri } from "@/lib/db/config";
+import {
+  ConfigError,
+  getActiveDbName,
+  getMongoUriForRuntime,
+} from "@/lib/db/config";
 
 declare global {
   var mongooseCache: {
@@ -25,7 +29,7 @@ export async function connectDatabase(): Promise<typeof mongoose> {
 
   let uri: string;
   try {
-    uri = getMongoUri();
+    uri = getMongoUriForRuntime();
   } catch (e) {
     throw e instanceof ConfigError
       ? e
@@ -35,7 +39,7 @@ export async function connectDatabase(): Promise<typeof mongoose> {
   if (!cache.promise) {
     cache.promise = mongoose
       .connect(uri, {
-        dbName: FACLIS_DB_NAME,
+        dbName: getActiveDbName(),
         maxPoolSize: 10,
       })
       .then((m) => m);

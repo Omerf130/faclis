@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -12,6 +13,16 @@ import {
 import { formatIlsFromAgorot } from "@/lib/domain/money";
 import { formatSignedAgorot } from "@/lib/finance/aggregations";
 import type { LiveDashboardSnapshot } from "@/lib/finance/live-dashboard";
+import type { PreviousWeekNotification } from "@/lib/finance/weekly-budget-service";
+import type { WeeklyBudgetSnapshot } from "@/lib/finance/weekly-budget-service";
+import type {
+  MonthlyBudgetSnapshot,
+  PreviousMonthBudgetSummary,
+} from "@/lib/finance/monthly-budget-service";
+import { WeeklyBudgetCard } from "@/components/weekly-budget/WeeklyBudgetCard";
+import { PreviousWeekNotificationBanner } from "@/components/weekly-budget/PreviousWeekNotification";
+import { DashboardMonthlyBudgetCard } from "@/components/monthly-budget/DashboardMonthlyBudgetCard";
+import { PreviousMonthBudgetSummaryBanner } from "@/components/monthly-budget/PreviousMonthBudgetSummary";
 import { FinancialMetricCard } from "@/components/ui/FinancialMetricCard/FinancialMetricCard";
 import { Card } from "@/components/ui/Card/Card";
 import { EmptyState } from "@/components/ui/EmptyState/EmptyState";
@@ -47,14 +58,33 @@ function comparisonSubtext(
   return `${dir} ${Math.abs(delta)}% מהחודש הקודם`;
 }
 
+function GreetingIcon() {
+  const [mounted, setMounted] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration guard
+  useEffect(() => setMounted(true), []);
+  if (!mounted) {
+    return <span className={styles.greetingIcon} aria-hidden />;
+  }
+  return <Leaf size={18} className={styles.greetingIcon} aria-hidden />;
+}
+
 export function DashboardView({
   snapshot: data,
   greetingName,
+  weeklySnapshot,
+  monthlySnapshot,
+  previousWeekNotification,
+  previousMonthSummary,
+  todayISO,
 }: {
   snapshot: LiveDashboardSnapshot;
   greetingName: string;
+  weeklySnapshot: WeeklyBudgetSnapshot;
+  monthlySnapshot: MonthlyBudgetSnapshot;
+  previousWeekNotification: PreviousWeekNotification;
+  previousMonthSummary: PreviousMonthBudgetSummary;
+  todayISO: string;
 }) {
-
   const availableDisplay = formatIlsFromAgorot(data.totals.availableAgorot);
   const expenseTotalDisplay = formatIlsFromAgorot(data.totals.expense);
   const isNegativeAvailable = data.totals.availableAgorot < 0;
@@ -65,7 +95,7 @@ export function DashboardView({
         <header className={styles.hero}>
           <div className={styles.heroText}>
             <h1 className={styles.greeting}>
-              <Leaf size={18} className={styles.greetingIcon} aria-hidden />
+              <GreetingIcon />
               שלום, {greetingName}
             </h1>
             <p className={styles.heroSub}>
@@ -73,6 +103,12 @@ export function DashboardView({
             </p>
           </div>
         </header>
+
+        <PreviousWeekNotificationBanner
+          notification={previousWeekNotification}
+          todayISO={todayISO}
+        />
+        <PreviousMonthBudgetSummaryBanner summary={previousMonthSummary} />
 
         <Card padding="sm" className={styles.balanceCard}>
           <div className={styles.balanceGlow} aria-hidden />
@@ -157,27 +193,9 @@ export function DashboardView({
           />
         </div>
 
-        <Card padding="sm" className={styles.weeklyCard}>
-          <header className={styles.weeklyHeader}>
-            <h2 className={styles.weeklyTitle}>תקציב שבועי</h2>
-          </header>
-          <EmptyState
-            title="אין תקציב שבועי פעיל"
-            description="תקציב שבועי יוגדר בגרסה הבאה. התנועות שלכם כבר משפיעות על הסיכום החודשי."
-          />
-        </Card>
+        <WeeklyBudgetCard snapshot={weeklySnapshot} />
 
-        <DashboardSection
-          title="תקציב חודשי"
-          href="/budgets"
-          linkLabel="לתקציבים"
-          className={styles.monthlyBudget}
-        >
-          <EmptyState
-            title="תקציב חודשי לא הוגדר"
-            description="הגדרת תקציבים לפי קטגוריה תתווסף בגרסה הבאה."
-          />
-        </DashboardSection>
+        <DashboardMonthlyBudgetCard snapshot={monthlySnapshot} />
 
         <DashboardSection
           title="הכנסות מול הוצאות"

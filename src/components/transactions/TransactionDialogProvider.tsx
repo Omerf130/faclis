@@ -13,7 +13,20 @@ import type { TransactionKind } from "@/lib/domain/transaction-types";
 import { TransactionFormDialog } from "@/components/transactions/TransactionFormDialog";
 import type { TransactionRow } from "@/app/actions/transactions";
 
-type OpenCreateOptions = { defaultKind?: TransactionKind };
+export type AllocateFromWeekOptions = {
+  weekSundayISO: string;
+  maxAgorot: number;
+};
+
+export type OpenCreateOptions = {
+  defaultKind?: TransactionKind;
+  allocateFromWeek?: AllocateFromWeekOptions;
+  effectiveDateISO?: string;
+  weeklyBudgetEnabled?: boolean;
+  weeklyBudgetWeekSunday?: string;
+  /** Stable key for remainder allocation idempotency (one per dialog open). */
+  allocateIdempotencyKey?: string;
+};
 
 type TxDialogContextValue = {
   openCreate: (options?: OpenCreateOptions) => void;
@@ -27,6 +40,9 @@ export function TransactionDialogProvider({ children }: { children: ReactNode })
   const [mode, setMode] = useState<"closed" | "create" | "edit">("closed");
   const [editing, setEditing] = useState<TransactionRow | null>(null);
   const [defaultKind, setDefaultKind] = useState<TransactionKind>("expense");
+  const [createOptions, setCreateOptions] = useState<OpenCreateOptions | null>(
+    null,
+  );
 
   const close = useCallback(() => {
     setMode("closed");
@@ -41,7 +57,13 @@ export function TransactionDialogProvider({ children }: { children: ReactNode })
   const value = useMemo(
     () => ({
       openCreate: (options?: OpenCreateOptions) => {
-        setDefaultKind(options?.defaultKind ?? "expense");
+        const base = options ?? {};
+        if (base.allocateFromWeek && !base.allocateIdempotencyKey) {
+          base.allocateIdempotencyKey =
+            globalThis.crypto?.randomUUID?.() ?? `alloc_${Date.now()}`;
+        }
+        setDefaultKind(base.defaultKind ?? "expense");
+        setCreateOptions(base);
         setEditing(null);
         setMode("create");
       },
@@ -61,6 +83,7 @@ export function TransactionDialogProvider({ children }: { children: ReactNode })
         mode={mode === "edit" ? "edit" : "create"}
         initial={editing}
         defaultKind={defaultKind}
+        createOptions={mode === "create" ? createOptions : null}
         onClose={close}
         onSuccess={onSuccess}
       />

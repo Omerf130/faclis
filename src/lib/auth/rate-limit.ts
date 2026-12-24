@@ -1,65 +1,49 @@
-type Bucket = { count: number; resetAt: number };
-
-const loginBuckets = new Map<string, Bucket>();
-const registerBuckets = new Map<string, Bucket>();
+import {
+  checkPersistedRateLimit,
+  clearPersistedRateLimit,
+  recordPersistedRateAttempt,
+} from "@/lib/auth/rate-limit-store";
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_ATTEMPTS = 10;
 const REGISTER_WINDOW_MS = 60 * 60 * 1000;
 const REGISTER_MAX_ATTEMPTS = 20;
 
-export function checkLoginRateLimit(key: string): {
+const LOGIN_SCOPE = "login";
+const REGISTER_SCOPE = "register";
+
+export async function checkLoginRateLimit(key: string): Promise<{
   allowed: boolean;
   retryAfterMs?: number;
-} {
-  const now = Date.now();
-  const bucket = loginBuckets.get(key);
-  if (!bucket || now > bucket.resetAt) {
-    loginBuckets.set(key, { count: 0, resetAt: now + LOGIN_WINDOW_MS });
-    return { allowed: true };
-  }
-  if (bucket.count >= LOGIN_MAX_ATTEMPTS) {
-    return { allowed: false, retryAfterMs: bucket.resetAt - now };
-  }
-  return { allowed: true };
+}> {
+  return checkPersistedRateLimit(
+    LOGIN_SCOPE,
+    key,
+    LOGIN_MAX_ATTEMPTS,
+    LOGIN_WINDOW_MS,
+  );
 }
 
-export function recordFailedLogin(key: string): void {
-  const now = Date.now();
-  const bucket = loginBuckets.get(key);
-  if (!bucket || now > bucket.resetAt) {
-    loginBuckets.set(key, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
-    return;
-  }
-  bucket.count += 1;
+export async function recordFailedLogin(key: string): Promise<void> {
+  await recordPersistedRateAttempt(LOGIN_SCOPE, key, LOGIN_WINDOW_MS);
 }
 
-export function clearLoginAttempts(key: string): void {
-  loginBuckets.delete(key);
+export async function clearLoginAttempts(key: string): Promise<void> {
+  await clearPersistedRateLimit(LOGIN_SCOPE, key);
 }
 
-export function checkRegisterRateLimit(key: string): {
+export async function checkRegisterRateLimit(key: string): Promise<{
   allowed: boolean;
   retryAfterMs?: number;
-} {
-  const now = Date.now();
-  const bucket = registerBuckets.get(key);
-  if (!bucket || now > bucket.resetAt) {
-    registerBuckets.set(key, { count: 0, resetAt: now + REGISTER_WINDOW_MS });
-    return { allowed: true };
-  }
-  if (bucket.count >= REGISTER_MAX_ATTEMPTS) {
-    return { allowed: false, retryAfterMs: bucket.resetAt - now };
-  }
-  return { allowed: true };
+}> {
+  return checkPersistedRateLimit(
+    REGISTER_SCOPE,
+    key,
+    REGISTER_MAX_ATTEMPTS,
+    REGISTER_WINDOW_MS,
+  );
 }
 
-export function recordRegisterAttempt(key: string): void {
-  const now = Date.now();
-  const bucket = registerBuckets.get(key);
-  if (!bucket || now > bucket.resetAt) {
-    registerBuckets.set(key, { count: 1, resetAt: now + REGISTER_WINDOW_MS });
-    return;
-  }
-  bucket.count += 1;
+export async function recordRegisterAttempt(key: string): Promise<void> {
+  await recordPersistedRateAttempt(REGISTER_SCOPE, key, REGISTER_WINDOW_MS);
 }

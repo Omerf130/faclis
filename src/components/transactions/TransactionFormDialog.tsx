@@ -12,6 +12,7 @@ import {
 import type { TransactionKind } from "@/lib/domain/transaction-types";
 import { useReportingMonth } from "@/components/providers/ReportingMonthProvider";
 import { defaultEffectiveDateForMonth } from "@/lib/dates/effective-date";
+import { reportingMonthLabelFromEffectiveDateISO } from "@/lib/dates/reporting-month";
 import { listActiveCategoriesForKind } from "@/app/actions/categories";
 import type { CategoryDTO } from "@/app/actions/categories";
 import {
@@ -19,6 +20,14 @@ import {
   updateTransactionAction,
   type TransactionRow,
 } from "@/app/actions/transactions";
+import { allocateRemainingToTransactionAction } from "@/app/actions/weekly-budget";
+import type { OpenCreateOptions } from "@/components/transactions/TransactionDialogProvider";
+import {
+  israelCalendarDateISO,
+  listWeekSundayOptions,
+  weekSundayContaining,
+} from "@/lib/dates/israel-week";
+import { suggestWeekForEffectiveDate } from "@/lib/finance/weekly-allocation";
 import { formatIlsFromAgorot } from "@/lib/domain/money";
 import type { Agorot } from "@/lib/domain/money";
 import styles from "./TransactionFormDialog.module.scss";
@@ -35,6 +44,7 @@ type Props = {
   mode: "create" | "edit";
   initial: TransactionRow | null;
   defaultKind: TransactionKind;
+  createOptions: OpenCreateOptions | null;
   onClose: () => void;
   onSuccess: () => void;
 };
@@ -44,6 +54,7 @@ export function TransactionFormDialog({
   mode,
   initial,
   defaultKind,
+  createOptions,
   onClose,
   onSuccess,
 }: Props) {
@@ -58,6 +69,15 @@ export function TransactionFormDialog({
   const [categoryId, setCategoryId] = useState("");
   const [effectiveDateISO, setEffectiveDateISO] = useState("");
   const [notes, setNotes] = useState("");
+  const [weeklyEnabled, setWeeklyEnabled] = useState(false);
+  const [weeklyWeekSunday, setWeeklyWeekSunday] = useState("");
+
+  const weekOptions = listWeekSundayOptions(
+    weekSundayContaining(israelCalendarDateISO()),
+    26,
+  );
+
+  const allocateFromWeek = createOptions?.allocateFromWeek ?? null;
 
   useEffect(() => {
     if (!open) return;
@@ -72,14 +92,35 @@ export function TransactionFormDialog({
       setCategoryId(initial.categoryId);
       setEffectiveDateISO(initial.effectiveDateISO);
       setNotes(initial.notes ?? "");
+      const wk = initial.weeklyBudgetWeekSunday;
+      setWeeklyEnabled(Boolean(wk));
+      setWeeklyWeekSunday(wk ?? "");
     } else {
-      setAmount("");
+      const eff =
+        createOptions?.effectiveDateISO ??
+        defaultEffectiveDateForMonth(monthKey);
+      setAmount(
+        allocateFromWeek
+          ? String(allocateFromWeek.maxAgorot / 100)
+          : "",
+      );
       setDescription("");
       setCategoryId("");
-      setEffectiveDateISO(defaultEffectiveDateForMonth(monthKey));
+      setEffectiveDateISO(eff);
       setNotes("");
+      const weeklyOn =
+        createOptions?.weeklyBudgetEnabled ??
+        Boolean(allocateFromWeek ?? createOptions?.weeklyBudgetWeekSunday);
+      setWeeklyEnabled(weeklyOn);
+      const suggested =
+        createOptions?.weeklyBudgetWeekSunday ??
+        allocateFromWeek?.weekSundayISO ??
+        suggestWeekForEffectiveDate(eff);
+      setWeeklyWeekSunday(suggested);
     }
-  }, [open, mode, initial, defaultKind, monthKey]);
+    // allocateFromWeek read from createOptions inside effect
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- open-reset only
+  }, [open, mode, initial, defaultKind, monthKey, createOptions]);
 
   useEffect(() => {
     if (!open) return;
@@ -103,7 +144,13 @@ export function TransactionFormDialog({
   }, [kind, open]);
 
   const title =
-    mode === "edit" ? "עריכת תנועה" : "תנועה חדשה";
+    allocateFromWeek && mode === "create"
+      ? "הקצאת יתרת תקציב שבועי"
+      : mode === "edit"
+        ? "עריכת תנועה"
+        : "תנועה חדשה";
+
+  const showWeekly = kind !== "income";
 
   const submit = () => {
     setError(null);
@@ -114,12 +161,31 @@ export function TransactionFormDialog({
     formData.set("categoryId", categoryId);
     formData.set("effectiveDateISO", effectiveDateISO);
     if (notes.trim()) formData.set("notes", notes);
+    if (showWeekly && weeklyEnabled) {
+      formData.set("weeklyBudgetEnabled", "on");
+      formData.set("weeklyBudgetWeekSunday", weeklyWeekSunday);
+    }
 
     startTransition(async () => {
-      const result =
-        mode === "edit" && initial
-          ? await updateTransactionAction(initial.id, formData)
-          : await createTransactionAction(formData);
+      let result;
+      if (mode === "create" && allocateFromWeek) {
+        const fd = new FormData();
+        fd.set("weekSundayISO", allocateFromWeek.weekSundayISO);
+        fd.set("kind", kind);
+        fd.set("amount", amount);
+        fd.set("description", description);
+        fd.set("categoryId", categoryId);
+        fd.set("effectiveDateISO", effectiveDateISO);
+        if (createOptions?.allocateIdempotencyKey) {
+          fd.set("idempotencyKey", createOptions.allocateIdempotencyKey);
+        }
+        result = await allocateRemainingToTransactionAction(fd);
+      } else {
+        result =
+          mode === "edit" && initial
+            ? await updateTransactionAction(initial.id, formData)
+            : await createTransactionAction(formData);
+      }
       if (!result.ok) {
         setError(result.errorHe);
         return;
@@ -155,7 +221,13 @@ export function TransactionFormDialog({
             className={[styles.kindBtn, styles[k], kind === k ? styles.kindActive : ""]
               .filter(Boolean)
               .join(" ")}
-            onClick={() => setKind(k)}
+            onClick={() => {
+              setKind(k);
+              if (k === "income") {
+                setWeeklyEnabled(false);
+                setWeeklyWeekSunday("");
+              }
+            }}
             disabled={pending}
           >
             {TRANSACTION_KIND_LABELS_PLURAL[k]}
@@ -205,11 +277,68 @@ export function TransactionFormDialog({
         name="effectiveDateISO"
         type="date"
         value={effectiveDateISO}
-        onChange={(e) => setEffectiveDateISO(e.target.value)}
+        onChange={(e) => {
+          const v = e.target.value;
+          setEffectiveDateISO(v);
+          if (
+            weeklyEnabled &&
+            !allocateFromWeek &&
+            mode === "create"
+          ) {
+            setWeeklyWeekSunday(suggestWeekForEffectiveDate(v));
+          }
+        }}
         disabled={pending}
         required
-        hint={`חודש דיווח נבחר: ${monthKey}`}
+        hint={`חודש דיווח: ${
+          effectiveDateISO
+            ? reportingMonthLabelFromEffectiveDateISO(effectiveDateISO)
+            : reportingMonthLabelFromEffectiveDateISO(
+                `${monthKey}-15`,
+              )
+        }`}
       />
+
+      {showWeekly ? (
+        <div className={styles.weeklyBlock}>
+          <label className={styles.weeklyCheck}>
+            <input
+              type="checkbox"
+              checked={weeklyEnabled}
+              disabled={pending || Boolean(allocateFromWeek)}
+              onChange={(e) => {
+                const on = e.target.checked;
+                setWeeklyEnabled(on);
+                if (on && !weeklyWeekSunday) {
+                  setWeeklyWeekSunday(
+                    suggestWeekForEffectiveDate(effectiveDateISO),
+                  );
+                }
+              }}
+            />
+            כלול בתקציב השבועי
+          </label>
+          <p className={styles.weeklyHint}>
+            שיוך לתקציב שבועי אינו משנה את חודש הדיווח — התנועה נספרת לפי
+            התאריך האפקטיבי בדוח החודשי.
+          </p>
+          {weeklyEnabled ? (
+            <Select
+              label="שבוע תקציב"
+              name="weeklyBudgetWeekSunday"
+              value={weeklyWeekSunday}
+              onChange={(e) => setWeeklyWeekSunday(e.target.value)}
+              disabled={pending || Boolean(allocateFromWeek)}
+            >
+              {weekOptions.map((w) => (
+                <option key={w.value} value={w.value}>
+                  {w.label}
+                </option>
+              ))}
+            </Select>
+          ) : null}
+        </div>
+      ) : null}
 
       <Input
         label="הערות (אופציונלי)"

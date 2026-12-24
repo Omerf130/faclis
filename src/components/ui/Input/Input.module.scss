@@ -33,6 +33,13 @@
   }
 }
 
+.readOnly {
+  opacity: 0.75;
+  cursor: default;
+  background: rgb(255 255 255 / 0.04);
+  border-color: rgb(255 255 255 / 0.08);
+}
+
 .hint {
   font-size: 12px;
   color: var(--color-text-muted);

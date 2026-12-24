@@ -64,6 +64,63 @@
   border: 1px solid rgb(255 98 125 / 0.22);
 }
 
+.weeklyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: rgb(255 255 255 / 0.02);
+}
+
+.weeklyCheck {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  input {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    background: rgb(255 255 255 / 0.04);
+    cursor: pointer;
+    position: relative;
+
+    &:checked {
+      border-color: rgb(57 229 140 / 0.55);
+      background: rgb(57 229 140 / 0.2);
+    }
+
+    &:checked::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 2px;
+      background: var(--color-accent-emerald);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent-emerald);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.weeklyHint {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
 .srSummary {
   margin: var(--space-2) 0 0;
   font-size: 12px;

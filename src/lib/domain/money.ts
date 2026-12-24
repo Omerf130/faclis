@@ -10,11 +10,12 @@ export function ilsToAgorot(ils: number): Agorot {
 
 export function formatIlsFromAgorot(agorot: Agorot, locale = "he-IL"): string {
   const ils = agorot / 100;
-  return new Intl.NumberFormat(locale, {
+  const formatted = new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "ILS",
     currencyDisplay: "symbol",
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(ils);
+  return formatted.replace(/[\u00a0\u202f]/g, " ");
 }

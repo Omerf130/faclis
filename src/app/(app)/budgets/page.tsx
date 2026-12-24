@@ -1,12 +1,52 @@
-import { PlaceholderPage } from "@/components/pages/PlaceholderPage";
+import { requireCurrentUser } from "@/lib/auth/current-user";
+import {
+  israelCalendarDateISO,
+  isValidWeekSundayISO,
+  listWeekSundayOptions,
+  weekSundayContaining,
+} from "@/lib/dates/israel-week";
+import { buildWeeklyBudgetSnapshot } from "@/lib/finance/weekly-budget-service";
+import {
+  buildMonthlyBudgetSnapshot,
+  isValidMonthKey,
+} from "@/lib/finance/monthly-budget-service";
+import { getServerReportingMonthKey } from "@/lib/dates/server-reporting-month";
+import { WeeklyBudgetPageView } from "@/components/weekly-budget/WeeklyBudgetPageView";
 
-export default function BudgetsPage() {
+type Props = {
+  searchParams: Promise<{ week?: string; tab?: string; month?: string }>;
+};
+
+export default async function BudgetsPage({ searchParams }: Props) {
+  const user = await requireCurrentUser();
+  const params = await searchParams;
+  const todayISO = israelCalendarDateISO();
+  const currentWeek = weekSundayContaining(todayISO);
+  const weekParam = params.week?.trim();
+  const weekSundayISO =
+    weekParam && isValidWeekSundayISO(weekParam)
+      ? weekParam
+      : currentWeek;
+
+  const monthParam = params.month?.trim();
+  const monthKey =
+    monthParam && isValidMonthKey(monthParam)
+      ? monthParam
+      : await getServerReportingMonthKey();
+  const [snapshot, monthlySnapshot] = await Promise.all([
+    buildWeeklyBudgetSnapshot(user.householdId, weekSundayISO, todayISO),
+    buildMonthlyBudgetSnapshot(user.householdId, monthKey),
+  ]);
+  const weekOptions = listWeekSundayOptions(currentWeek, 26);
+  const initialTab = params.tab === "monthly" ? "monthly" : "weekly";
+
   return (
-    <PlaceholderPage
-      title="תקציבים"
-      description="תקציבים שבועיים אופציונליים עם קטגוריות, סף אזהרה והיסטוריה."
-      emptyTitle="תקציבים שבועיים"
-      emptyDescription="הפעלה, סכום, טווח תאריכים ושיוך תנועות ימומשו לאחר חיבור הנתונים. ממשק התקציב מוכן מבחינת ניווט ומעטפת."
+    <WeeklyBudgetPageView
+      snapshot={snapshot}
+      monthlySnapshot={monthlySnapshot}
+      weekOptions={weekOptions}
+      todayISO={todayISO}
+      initialTab={initialTab}
     />
   );
 }

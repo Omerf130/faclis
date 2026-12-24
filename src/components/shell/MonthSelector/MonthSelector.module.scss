@@ -20,9 +20,18 @@
 }
 
 @media (max-width: 479px) {
+  .monthSelector {
+    max-width: min(100%, 11.5rem);
+  }
+
+  .periodButton {
+    padding-inline: var(--space-2);
+    max-width: 100%;
+  }
+
   .periodLabel {
-    max-width: 8.5rem;
-    font-size: 13px;
+    max-width: 6.75rem;
+    font-size: 12px;
   }
 }
 

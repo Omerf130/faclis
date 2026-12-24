@@ -42,6 +42,7 @@ const TransactionSchema = new Schema(
 TransactionSchema.index({ householdId: 1, effectiveDateISO: -1 });
 TransactionSchema.index({ householdId: 1, kind: 1, effectiveDateISO: -1 });
 TransactionSchema.index({ householdId: 1, categoryId: 1 });
+TransactionSchema.index({ householdId: 1, weeklyBudgetId: 1 });
 
 export type TransactionDocument = InferSchemaType<typeof TransactionSchema> & {
   _id: mongoose.Types.ObjectId;

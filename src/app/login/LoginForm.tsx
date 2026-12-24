@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
 import { loginAction, type LoginState } from "@/app/actions/auth";
-import Link from "next/link";
 import { Input } from "@/components/ui/Input/Input";
 import { PasswordField } from "@/components/ui/PasswordField/PasswordField";
 import { Button } from "@/components/ui/Button/Button";
@@ -10,7 +11,14 @@ import styles from "@/app/auth/auth-card.module.scss";
 
 const initial: LoginState = {};
 
-export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
+export function LoginForm() {
+  const searchParams = useSearchParams();
+  const callbackUrl =
+    searchParams.get("callbackUrl")?.startsWith("/") &&
+    !searchParams.get("callbackUrl")!.startsWith("//")
+      ? searchParams.get("callbackUrl")!
+      : "/";
+
   const [state, formAction, pending] = useActionState(loginAction, initial);
 
   return (

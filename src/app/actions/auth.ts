@@ -44,13 +44,13 @@ export async function loginAction(
     headerList.get("x-real-ip") ??
     "local";
   const rateKey = `${ip}:${username || "unknown"}`;
-  const rate = checkLoginRateLimit(rateKey);
+  const rate = await checkLoginRateLimit(rateKey);
   if (!rate.allowed) {
     return { error: "יותר מדי ניסיונות. נסו שוב מאוחר יותר." };
   }
 
   if (!username || !password) {
-    recordFailedLogin(rateKey);
+    await recordFailedLogin(rateKey);
     return { error: "שם משתמש או סיסמה שגויים" };
   }
 
@@ -62,17 +62,17 @@ export async function loginAction(
 
   const user = await UserModel.findOne({ username }).lean();
   if (!user) {
-    recordFailedLogin(rateKey);
+    await recordFailedLogin(rateKey);
     return { error: "שם משתמש או סיסמה שגויים" };
   }
 
   const valid = await bcrypt.compare(password, user.passwordHash);
   if (!valid) {
-    recordFailedLogin(rateKey);
+    await recordFailedLogin(rateKey);
     return { error: "שם משתמש או סיסמה שגויים" };
   }
 
-  clearLoginAttempts(rateKey);
+  await clearLoginAttempts(rateKey);
   await ensureDefaultCategories(String(user.householdId));
 
   const token = await createSessionToken({
@@ -118,7 +118,7 @@ export async function registerAction(
     headerList.get("x-real-ip") ??
     "local";
   const rateKey = `register:${ip}`;
-  const rate = checkRegisterRateLimit(rateKey);
+  const rate = await checkRegisterRateLimit(rateKey);
   if (!rate.allowed) {
     return { error: "יותר מדי ניסיונות הרשמה. נסו שוב מאוחר יותר." };
   }
@@ -145,7 +145,7 @@ export async function registerAction(
   if (!password.ok) fieldErrors.password = password.errorHe;
   if (!confirm.ok) fieldErrors.confirmPassword = confirm.errorHe;
   if (Object.keys(fieldErrors).length > 0) {
-    recordRegisterAttempt(rateKey);
+    await recordRegisterAttempt(rateKey);
     return { fieldErrors };
   }
 
@@ -162,7 +162,7 @@ export async function registerAction(
   try {
     await connectDatabase();
   } catch {
-    recordRegisterAttempt(rateKey);
+    await recordRegisterAttempt(rateKey);
     return { error: "שירות זמנית לא זמין. בדקו את הגדרות מסד הנתונים." };
   }
 
@@ -174,7 +174,7 @@ export async function registerAction(
   });
 
   if (!result.ok) {
-    recordRegisterAttempt(rateKey);
+    await recordRegisterAttempt(rateKey);
     if (result.code === "DUPLICATE_USERNAME") {
       return { fieldErrors: { username: result.errorHe } };
     }

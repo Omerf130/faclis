@@ -14,6 +14,8 @@ import {
 } from "@/lib/dates/effective-date";
 import { effectiveDateToMonthKey } from "@/lib/finance/month-key";
 import { ensureDefaultCategories } from "@/lib/categories/ensure-defaults";
+import { parseWeeklyAllocationFromForm } from "@/lib/finance/weekly-allocation";
+import { runWeeklyAssignedMutation } from "@/lib/finance/weekly-assigned-mutation";
 
 export type ActionResult =
   | { ok: true }
@@ -28,6 +30,7 @@ export type TransactionRow = {
   categoryNameHe: string;
   effectiveDateISO: string;
   notes?: string;
+  weeklyBudgetWeekSunday?: string;
 };
 
 function parseKind(raw: unknown): TransactionKind | null {
@@ -71,6 +74,7 @@ function parseTransactionForm(formData: FormData):
       categoryId: string;
       effectiveDateISO: string;
       notes?: string;
+      weeklyBudgetId?: string;
     }
   | { ok: false; errorHe: string } {
   const kind = parseKind(formData.get("kind"));
@@ -99,6 +103,9 @@ function parseTransactionForm(formData: FormData):
   const notesRaw = String(formData.get("notes") ?? "").trim();
   const notes = notesRaw.length > 0 ? notesRaw.slice(0, 500) : undefined;
 
+  const weekly = parseWeeklyAllocationFromForm(formData, kind);
+  if (!weekly.ok) return { ok: false, errorHe: weekly.errorHe };
+
   return {
     ok: true,
     kind,
@@ -107,11 +114,14 @@ function parseTransactionForm(formData: FormData):
     categoryId,
     effectiveDateISO,
     notes,
+    weeklyBudgetId: weekly.weeklyBudgetId,
   };
 }
 
 function revalidateFinancialPaths(monthKey: string) {
   revalidatePath("/");
+  revalidatePath("/budgets");
+  revalidatePath(`/budgets?month=${monthKey}`);
   revalidatePath(`/transactions?month=${monthKey}`);
   revalidatePath(`/transactions`);
 }
@@ -133,15 +143,27 @@ export async function createTransactionAction(
   await connectDatabase();
   await ensureDefaultCategories(session.householdId);
 
-  await TransactionModel.create({
-    householdId: new mongoose.Types.ObjectId(session.householdId),
-    kind: parsed.kind,
-    amountAgorot: parsed.agorot,
-    description: parsed.description,
-    categoryId: new mongoose.Types.ObjectId(parsed.categoryId),
-    effectiveDateISO: parsed.effectiveDateISO,
-    notes: parsed.notes,
-  });
+  await runWeeklyAssignedMutation(
+    session.householdId,
+    [parsed.weeklyBudgetId],
+    async ({ session: dbSession }) => {
+      await TransactionModel.create(
+        [
+          {
+            householdId: new mongoose.Types.ObjectId(session.householdId),
+            kind: parsed.kind,
+            amountAgorot: parsed.agorot,
+            description: parsed.description,
+            categoryId: new mongoose.Types.ObjectId(parsed.categoryId),
+            effectiveDateISO: parsed.effectiveDateISO,
+            notes: parsed.notes,
+            weeklyBudgetId: parsed.weeklyBudgetId,
+          },
+        ],
+        dbSession ? { session: dbSession } : undefined,
+      );
+    },
+  );
 
   revalidateFinancialPaths(effectiveDateToMonthKey(parsed.effectiveDateISO));
   return { ok: true };
@@ -170,13 +192,25 @@ export async function updateTransactionAction(
   if (!existing) return { ok: false, errorHe: "התנועה לא נמצאה" };
 
   const prevMonth = effectiveDateToMonthKey(existing.effectiveDateISO);
-  existing.kind = parsed.kind;
-  existing.amountAgorot = parsed.agorot;
-  existing.description = parsed.description;
-  existing.categoryId = new mongoose.Types.ObjectId(parsed.categoryId);
-  existing.effectiveDateISO = parsed.effectiveDateISO;
-  existing.notes = parsed.notes;
-  await existing.save();
+  const prevWeek = existing.weeklyBudgetId;
+  await runWeeklyAssignedMutation(
+    session.householdId,
+    [prevWeek, parsed.weeklyBudgetId],
+    async ({ session: dbSession }) => {
+      existing.kind = parsed.kind;
+      existing.amountAgorot = parsed.agorot;
+      existing.description = parsed.description;
+      existing.categoryId = new mongoose.Types.ObjectId(parsed.categoryId);
+      existing.effectiveDateISO = parsed.effectiveDateISO;
+      existing.notes = parsed.notes;
+      if (parsed.kind === "income") {
+        existing.weeklyBudgetId = undefined;
+      } else {
+        existing.weeklyBudgetId = parsed.weeklyBudgetId;
+      }
+      await existing.save(dbSession ? { session: dbSession } : undefined);
+    },
+  );
 
   revalidateFinancialPaths(parsed.effectiveDateISO.slice(0, 7));
   if (prevMonth !== parsed.effectiveDateISO.slice(0, 7)) {
@@ -190,11 +224,24 @@ export async function deleteTransactionAction(
 ): Promise<ActionResult> {
   const session = await requireServerSession();
   await connectDatabase();
-  const existing = await TransactionModel.findOneAndDelete({
+  const existing = await TransactionModel.findOne({
     _id: new mongoose.Types.ObjectId(transactionId),
     householdId: new mongoose.Types.ObjectId(session.householdId),
   });
   if (!existing) return { ok: false, errorHe: "התנועה לא נמצאה" };
+  await runWeeklyAssignedMutation(
+    session.householdId,
+    [existing.weeklyBudgetId],
+    async ({ session: dbSession }) => {
+      await TransactionModel.findOneAndDelete(
+        {
+          _id: existing._id,
+          householdId: new mongoose.Types.ObjectId(session.householdId),
+        },
+        dbSession ? { session: dbSession } : undefined,
+      );
+    },
+  );
   revalidateFinancialPaths(effectiveDateToMonthKey(existing.effectiveDateISO));
   return { ok: true };
 }
@@ -235,6 +282,7 @@ export async function listTransactionsForMonth(
     categoryNameHe: nameById.get(String(t.categoryId)) ?? "ללא קטגוריה",
     effectiveDateISO: t.effectiveDateISO,
     notes: t.notes ?? undefined,
+    weeklyBudgetWeekSunday: t.weeklyBudgetId ?? undefined,
   }));
 }
 

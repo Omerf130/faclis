@@ -79,6 +79,7 @@ export function RegisterForm() {
         required
         disabled={pending}
         error={state.fieldErrors?.password}
+        hint="הסיסמה חייבת להכיל לפחות 8 תווים"
       />
       <PasswordField
         label="אימות סיסמה"

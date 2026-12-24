@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { LoginForm } from "@/app/login/LoginForm";
 import styles from "@/app/auth/auth-card.module.scss";
 
@@ -6,24 +7,14 @@ export const metadata: Metadata = {
   title: "כניסה",
 };
 
-export const instant = false;
-
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ callbackUrl?: string }>;
-}) {
-  const sp = await searchParams;
-  const callbackUrl =
-    sp.callbackUrl?.startsWith("/") && !sp.callbackUrl.startsWith("//")
-      ? sp.callbackUrl
-      : "/";
-
+export default function LoginPage() {
   return (
     <main className={styles.page}>
       <div className={styles.card}>
         <LoginCardHeader />
-        <LoginForm callbackUrl={callbackUrl} />
+        <Suspense fallback={<p className={styles.subtitle}>טוען…</p>}>
+          <LoginForm />
+        </Suspense>
       </div>
     </main>
   );

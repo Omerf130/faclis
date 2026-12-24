@@ -1,0 +1,45 @@
+@use "../../styles/mixins" as *;
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-color: rgb(57 229 140 / 0.28);
+  background: rgb(57 229 140 / 0.06);
+  margin-bottom: var(--space-3);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.body {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.amount {
+  color: var(--color-accent-emerald);
+  @include text-direction-ltr;
+}
+
+.range {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

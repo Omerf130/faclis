@@ -6,8 +6,6 @@ export const metadata: Metadata = {
   title: "הרשמה",
 };
 
-export const instant = false;
-
 export default function RegisterPage() {
   return (
     <main className={styles.page}>

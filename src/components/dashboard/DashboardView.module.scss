@@ -17,7 +17,8 @@ $layout-wide: 1200px;
   order: 1;
 }
 
-.weeklyCard {
+.weeklyCard,
+.monthlyCard {
   order: 2;
 }
 
@@ -25,7 +26,6 @@ $layout-wide: 1200px;
   order: 3;
 }
 
-.monthlyBudget,
 .barsSection,
 .donutSection,
 .trendSection,
@@ -132,7 +132,8 @@ $layout-wide: 1200px;
   align-content: start;
 }
 
-.weeklyCard {
+.weeklyCard,
+.monthlyCard {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -428,7 +429,7 @@ $layout-wide: 1200px;
     grid-row: 3;
   }
 
-  .monthlyBudget {
+  .monthlyCard {
     grid-column: 7 / -1;
     grid-row: 3;
   }

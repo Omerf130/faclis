@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes } from "react";
 import styles from "./Input.module.scss";
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
@@ -6,8 +6,9 @@ export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   hint?: string;
 };
 
-export function Input({ label, hint, id, className, ...rest }: InputProps) {
-  const inputId = id ?? (label ? `input-${label}` : undefined);
+export function Input({ label, hint, id, className, readOnly, ...rest }: InputProps) {
+  const autoId = useId();
+  const inputId = id ?? autoId;
 
   return (
     <div className={styles.field}>
@@ -18,7 +19,14 @@ export function Input({ label, hint, id, className, ...rest }: InputProps) {
       ) : null}
       <input
         id={inputId}
-        className={[styles.input, className].filter(Boolean).join(" ")}
+        readOnly={readOnly}
+        className={[
+          styles.input,
+          readOnly ? styles.readOnly : "",
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ")}
         {...rest}
       />
       {hint ? <span className={styles.hint}>{hint}</span> : null}

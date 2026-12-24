@@ -52,6 +52,15 @@ export function isValidReportingMonthKey(key: string | null | undefined): boolea
   return parseReportingMonthKey(key) !== null;
 }
 
+export function reportingMonthLabelFromEffectiveDateISO(
+  effectiveDateISO: string,
+): string {
+  const parsed = parseReportingMonthKey(effectiveDateISO.slice(0, 7));
+  return parsed
+    ? formatReportingMonthLabel(parsed)
+    : effectiveDateISO.slice(0, 7);
+}
+
 export function formatReportingMonthLabel({ year, month }: ReportingMonth): string {
   const date = new Date(Date.UTC(year, month - 1, 15, 12, 0, 0));
   return new Intl.DateTimeFormat("he-IL", {
