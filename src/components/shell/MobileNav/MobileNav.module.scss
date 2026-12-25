@@ -12,7 +12,7 @@
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgb(4 8 16 / 0.65);
+  background: var(--color-backdrop-soft);
 }
 
 .drawer {
@@ -61,15 +61,15 @@
   @include focus-visible;
 
   &:hover {
-    background: rgb(255 255 255 / 0.04);
+    background: color-mix(in srgb, var(--color-overlay-ink) 4%, transparent);
     color: var(--color-text-primary);
   }
 }
 
 .active {
   color: var(--color-text-primary);
-  background: rgb(57 229 140 / 0.12);
-  border: 1px solid rgb(57 229 140 / 0.25);
+  background: color-mix(in srgb, var(--color-accent-emerald) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent-emerald) 25%, transparent);
 }
 
 .mobileAction {

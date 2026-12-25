@@ -22,6 +22,8 @@ const UserSchema = new Schema(
     lastName: { type: String, trim: true, maxlength: 80, default: "" },
     /** Incremented on password change to invalidate older JWT sessions. */
     sessionVersion: { type: Number, default: 0, min: 0 },
+    /** Missing on users created before CP4.4 — resolves to dark. */
+    themePreference: { type: String, enum: ["dark", "light"], default: "dark" },
   },
   { timestamps: true },
 );

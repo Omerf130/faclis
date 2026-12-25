@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Heebo } from "next/font/google";
 import "@/styles/globals.scss";
+import { THEME_BOOT_SCRIPT } from "@/lib/user/theme";
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
@@ -32,6 +33,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={heebo.variable}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

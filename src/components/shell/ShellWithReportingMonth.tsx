@@ -36,6 +36,7 @@ export async function ShellWithReportingMonth({
       serverMonthKey={serverMonthKey}
       accountLabel={accountLabel}
       avatarInitials={initials}
+      themePreference={user.themePreference}
     >
       {children}
     </ShellProviders>

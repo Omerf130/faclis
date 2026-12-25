@@ -20,7 +20,7 @@
   padding: var(--space-3);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background: rgb(255 255 255 / 0.02);
+  background: color-mix(in srgb, var(--color-overlay-ink) 2%, transparent);
 }
 
 .archived {

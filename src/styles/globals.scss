@@ -13,6 +13,10 @@ html {
   background-color: var(--color-bg-primary);
 }
 
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
 body {
   min-height: 100%;
   margin: 0;
@@ -20,7 +24,7 @@ body {
   background: linear-gradient(
     165deg,
     var(--color-bg-primary) 0%,
-    #0a1220 45%,
+    var(--color-bg-gradient-mid) 45%,
     var(--color-bg-primary) 100%
   );
   font-family: var(--font-family-base);
@@ -31,10 +35,10 @@ body {
   overflow-x: hidden;
 }
 
-/* Fixed dark theme — OS light/dark preference does not change app colors. */
+/* The theme is chosen per user — OS light/dark preference never changes app colors. */
 @media (prefers-color-scheme: light) {
-  html,
-  body {
+  html:not([data-theme="light"]),
+  html:not([data-theme="light"]) body {
     color-scheme: dark;
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
@@ -76,7 +80,7 @@ textarea {
 }
 
 ::selection {
-  background: rgb(91 156 255 / 0.35);
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
 .sr-only {

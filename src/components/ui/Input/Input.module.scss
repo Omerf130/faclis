@@ -36,8 +36,8 @@
 .readOnly {
   opacity: 0.75;
   cursor: default;
-  background: rgb(255 255 255 / 0.04);
-  border-color: rgb(255 255 255 / 0.08);
+  background: color-mix(in srgb, var(--color-overlay-ink) 4%, transparent);
+  border-color: color-mix(in srgb, var(--color-overlay-ink) 8%, transparent);
 }
 
 .hint {

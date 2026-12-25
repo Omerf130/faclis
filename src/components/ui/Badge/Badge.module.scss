@@ -11,43 +11,43 @@
 }
 
 .neutral {
-  background: rgb(148 163 184 / 0.12);
+  background: color-mix(in srgb, var(--color-text-secondary) 12%, transparent);
   color: var(--color-text-secondary);
-  border-color: rgb(148 163 184 / 0.2);
+  border-color: color-mix(in srgb, var(--color-text-secondary) 20%, transparent);
 }
 
 .income {
-  background: rgb(57 229 140 / 0.12);
+  background: color-mix(in srgb, var(--color-accent-emerald) 12%, transparent);
   color: var(--color-income);
-  border-color: rgb(57 229 140 / 0.28);
+  border-color: color-mix(in srgb, var(--color-accent-emerald) 28%, transparent);
 }
 
 .expense {
-  background: rgb(255 98 125 / 0.12);
+  background: color-mix(in srgb, var(--color-expense) 12%, transparent);
   color: var(--color-expense);
-  border-color: rgb(255 98 125 / 0.28);
+  border-color: color-mix(in srgb, var(--color-expense) 28%, transparent);
 }
 
 .savings {
-  background: rgb(73 181 255 / 0.12);
+  background: color-mix(in srgb, var(--color-savings) 12%, transparent);
   color: var(--color-savings);
-  border-color: rgb(73 181 255 / 0.28);
+  border-color: color-mix(in srgb, var(--color-savings) 28%, transparent);
 }
 
 .investment {
-  background: rgb(183 121 255 / 0.12);
+  background: color-mix(in srgb, var(--color-investment) 12%, transparent);
   color: var(--color-investment);
-  border-color: rgb(183 121 255 / 0.28);
+  border-color: color-mix(in srgb, var(--color-investment) 28%, transparent);
 }
 
 .warning {
-  background: rgb(245 158 11 / 0.12);
+  background: color-mix(in srgb, var(--color-warning) 12%, transparent);
   color: var(--color-warning);
-  border-color: rgb(245 158 11 / 0.28);
+  border-color: color-mix(in srgb, var(--color-warning) 28%, transparent);
 }
 
 .sample {
-  background: rgb(91 156 255 / 0.1);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
   color: var(--color-accent);
-  border-color: rgb(91 156 255 / 0.25);
+  border-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
 }

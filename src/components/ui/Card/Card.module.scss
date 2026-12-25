@@ -1,9 +1,5 @@
 .card {
-  background: linear-gradient(
-    160deg,
-    rgb(26 39 56 / 0.95) 0%,
-    rgb(18 28 42 / 0.98) 100%
-  );
+  background: var(--surface-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -31,6 +27,6 @@
     box-shadow var(--transition-fast);
 
   &:hover {
-    border-color: rgb(91 156 255 / 0.35);
+    border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
   }
 }

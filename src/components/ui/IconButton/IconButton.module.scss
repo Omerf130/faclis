@@ -16,7 +16,7 @@
 
   &:not(:disabled):hover {
     color: var(--color-text-primary);
-    border-color: rgb(91 156 255 / 0.45);
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
     background: var(--color-bg-surface-raised);
   }
 

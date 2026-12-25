@@ -7,7 +7,7 @@
   padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
   background: radial-gradient(
     ellipse 80% 60% at 50% 0%,
-    rgb(57 229 140 / 0.08),
+    color-mix(in srgb, var(--color-accent-emerald) 8%, transparent),
     transparent 55%
   ),
     var(--color-bg-primary);
@@ -66,8 +66,8 @@
   border-radius: var(--radius-md);
   font-size: 13px;
   color: var(--color-expense);
-  background: rgb(255 98 125 / 0.1);
-  border: 1px solid rgb(255 98 125 / 0.25);
+  background: color-mix(in srgb, var(--color-expense) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-expense) 25%, transparent);
 }
 
 .fieldError {

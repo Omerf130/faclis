@@ -64,22 +64,19 @@ $layout-wide: 1200px;
 .balanceCard {
   position: relative;
   overflow: hidden;
-  border-color: rgb(57 229 140 / 0.28);
-  background: linear-gradient(
-    145deg,
-    rgb(18 42 32 / 0.82) 0%,
-    rgb(14 24 36 / 0.96) 100%
-  );
+  border-color: color-mix(in srgb, var(--color-accent-emerald) 28%, transparent);
+  background: var(--surface-balance);
   height: 100%;
 }
 
 .balanceGlow {
+  opacity: var(--glow-scale);
   position: absolute;
   inset-inline-start: -5%;
   top: -45%;
   width: 50%;
   height: 110%;
-  background: radial-gradient(circle, rgb(57 229 140 / 0.18), transparent 72%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-emerald) 18%, transparent), transparent 72%);
   pointer-events: none;
 }
 
@@ -162,13 +159,13 @@ $layout-wide: 1200px;
 }
 
 .weekly_warning .weeklyStatus {
-  border-color: rgb(245 158 11 / 0.45);
+  border-color: color-mix(in srgb, var(--color-warning) 45%, transparent);
   color: var(--color-warning);
 }
 
 .weekly_utilized .weeklyStatus,
 .weekly_exceeded .weeklyStatus {
-  border-color: rgb(255 98 125 / 0.4);
+  border-color: color-mix(in srgb, var(--color-expense) 40%, transparent);
   color: var(--color-expense);
 }
 
@@ -232,7 +229,7 @@ $layout-wide: 1200px;
 .progressTrack {
   height: 7px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.07);
+  background: color-mix(in srgb, var(--color-overlay-ink) 7%, transparent);
   overflow: hidden;
 }
 
@@ -261,7 +258,7 @@ $layout-wide: 1200px;
 }
 
 .progress_exceeded .progressFill {
-  background: linear-gradient(90deg, var(--color-expense), #ff9aa8);
+  background: linear-gradient(90deg, var(--color-expense), var(--color-expense-soft));
 }
 
 .budgetList {
@@ -316,7 +313,7 @@ $layout-wide: 1200px;
   align-items: center;
   font-size: 12px;
   padding: var(--space-2) 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.05);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-overlay-ink) 5%, transparent);
 
   &:last-child {
     border-bottom: none;
@@ -348,7 +345,7 @@ $layout-wide: 1200px;
 
   td {
     padding: var(--space-2) 0;
-    border-bottom: 1px solid rgb(255 255 255 / 0.04);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-overlay-ink) 4%, transparent);
   }
 }
 
@@ -367,7 +364,7 @@ $layout-wide: 1200px;
 
 .txMobileItem {
   padding: var(--space-2) 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.05);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-overlay-ink) 5%, transparent);
 
   &:last-child {
     border-bottom: none;

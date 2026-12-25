@@ -52,7 +52,7 @@
 .goalTrack {
   height: 4px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.07);
+  background: color-mix(in srgb, var(--color-overlay-ink) 7%, transparent);
   overflow: hidden;
 }
 

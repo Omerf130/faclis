@@ -25,6 +25,12 @@ import {
   sessionCookieOptions,
 } from "@/lib/auth/session";
 import { ensureDefaultCategories } from "@/lib/categories/ensure-defaults";
+import {
+  DEFAULT_THEME,
+  THEME_HINT_COOKIE,
+  resolveThemePreference,
+  themeHintCookieOptions,
+} from "@/lib/user/theme";
 
 export type LoginState = {
   error?: string;
@@ -84,6 +90,11 @@ export async function loginAction(
 
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, token, sessionCookieOptions());
+  cookieStore.set(
+    THEME_HINT_COOKIE,
+    resolveThemePreference(user.themePreference),
+    themeHintCookieOptions(),
+  );
 
   const safeCallback =
     callbackUrl.startsWith("/") && !callbackUrl.startsWith("//")
@@ -95,6 +106,7 @@ export async function loginAction(
 export async function logoutAction(): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, "", { ...sessionCookieOptions(), maxAge: 0 });
+  cookieStore.set(THEME_HINT_COOKIE, "", { ...themeHintCookieOptions(), maxAge: 0 });
   redirect("/login");
 }
 
@@ -190,5 +202,6 @@ export async function registerAction(
 
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, token, sessionCookieOptions());
+  cookieStore.set(THEME_HINT_COOKIE, DEFAULT_THEME, themeHintCookieOptions());
   redirect("/");
 }

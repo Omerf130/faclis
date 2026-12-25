@@ -64,32 +64,32 @@
   width: 60%;
   height: 80%;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: calc(0.35 * var(--glow-scale));
   filter: blur(40px);
 }
 
 .income .icon {
   color: var(--color-income);
-  background: rgb(57 229 140 / 0.1);
-  border-color: rgb(57 229 140 / 0.22);
+  background: color-mix(in srgb, var(--color-accent-emerald) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent-emerald) 22%, transparent);
 }
 
 .expense .icon {
   color: var(--color-expense);
-  background: rgb(255 98 125 / 0.1);
-  border-color: rgb(255 98 125 / 0.22);
+  background: color-mix(in srgb, var(--color-expense) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-expense) 22%, transparent);
 }
 
 .savings .icon {
   color: var(--color-savings);
-  background: rgb(73 181 255 / 0.1);
-  border-color: rgb(73 181 255 / 0.22);
+  background: color-mix(in srgb, var(--color-savings) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-savings) 22%, transparent);
 }
 
 .investment .icon {
   color: var(--color-investment);
-  background: rgb(183 121 255 / 0.1);
-  border-color: rgb(183 121 255 / 0.22);
+  background: color-mix(in srgb, var(--color-investment) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-investment) 22%, transparent);
 }
 
 .income .amount {
@@ -155,7 +155,7 @@
 }
 
 .compact .glow {
-  opacity: 0.18;
+  opacity: calc(0.18 * var(--glow-scale));
 }
 
 .compact .header {

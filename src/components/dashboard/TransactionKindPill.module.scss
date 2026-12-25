@@ -10,24 +10,24 @@
 
 .income {
   color: var(--color-income);
-  background: rgb(57 229 140 / 0.12);
-  border-color: rgb(57 229 140 / 0.22);
+  background: color-mix(in srgb, var(--color-accent-emerald) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent-emerald) 22%, transparent);
 }
 
 .expense {
   color: var(--color-expense);
-  background: rgb(255 98 125 / 0.12);
-  border-color: rgb(255 98 125 / 0.22);
+  background: color-mix(in srgb, var(--color-expense) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-expense) 22%, transparent);
 }
 
 .savings {
   color: var(--color-savings);
-  background: rgb(73 181 255 / 0.12);
-  border-color: rgb(73 181 255 / 0.22);
+  background: color-mix(in srgb, var(--color-savings) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-savings) 22%, transparent);
 }
 
 .investment {
   color: var(--color-investment);
-  background: rgb(183 121 255 / 0.12);
-  border-color: rgb(183 121 255 / 0.22);
+  background: color-mix(in srgb, var(--color-investment) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-investment) 22%, transparent);
 }

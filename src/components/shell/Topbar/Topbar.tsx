@@ -6,6 +6,7 @@ import { getPageTitle } from "@/config/navigation";
 import { Button } from "@/components/ui/Button/Button";
 import { MonthSelector } from "@/components/shell/MonthSelector/MonthSelector";
 import { MobileNavTrigger } from "@/components/shell/MobileNav/MobileNavTrigger";
+import { ThemeToggle } from "@/components/shell/ThemeToggle/ThemeToggle";
 import { useTransactionDialog } from "@/components/transactions/TransactionDialogProvider";
 import { logoutAction } from "@/app/actions/auth";
 import styles from "./Topbar.module.scss";
@@ -43,6 +44,7 @@ export function Topbar({ accountLabel, avatarInitials }: TopbarProps) {
           <Plus size={16} aria-hidden />
           תנועה חדשה
         </Button>
+        <ThemeToggle />
         <div className={styles.profile} aria-label="פרופיל משתמש">
           <span className={styles.avatar} aria-hidden>
             {avatarInitials}

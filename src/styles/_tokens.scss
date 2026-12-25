@@ -107,4 +107,105 @@ $z-dialog: 70;
   --topbar-height-mobile: #{$topbar-height-mobile};
 
   --focus-ring: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-accent);
+
+  /* Theme-dependent semantic tokens (dark values = original CP1–CP4.3 literals). */
+  --color-danger: #{$color-danger};
+  --color-on-accent: #08101c;
+  --color-overlay-ink: #ffffff;
+  --color-surface-hover: #1e2d42;
+  --color-expense-soft: #ff9aa8;
+  --color-bg-gradient-mid: #0a1220;
+  --surface-card: linear-gradient(
+    160deg,
+    rgb(26 39 56 / 0.95) 0%,
+    rgb(18 28 42 / 0.98) 100%
+  );
+  --surface-sidebar: linear-gradient(
+    180deg,
+    rgb(18 28 42 / 0.98) 0%,
+    rgb(12 20 32 / 0.98) 100%
+  );
+  --surface-topbar: rgb(8 13 24 / 0.88);
+  --surface-auth-card: linear-gradient(
+    160deg,
+    rgb(26 39 56 / 0.95),
+    rgb(14 22 34 / 0.98)
+  );
+  --surface-balance: linear-gradient(
+    145deg,
+    rgb(18 42 32 / 0.82) 0%,
+    rgb(14 24 36 / 0.96) 100%
+  );
+  --gradient-brand: linear-gradient(135deg, #2bc474 0%, #39e58c 100%);
+  --gradient-cta: linear-gradient(135deg, #39e58c, #2dd68a);
+  --color-backdrop: rgb(4 8 16 / 0.72);
+  --color-backdrop-soft: rgb(4 8 16 / 0.65);
+  --shadow-popover: 0 12px 28px rgb(0 0 0 / 0.35);
+  --shadow-fab: 0 8px 28px rgb(0 0 0 / 0.45);
+  --shadow-primary: 0 4px 18px rgb(57 229 140 / 0.2);
+  --shadow-primary-hover: 0 6px 22px rgb(57 229 140 / 0.32);
+  --glow-scale: 1;
+
+  --chart-grid: rgb(71 88 112 / 0.45);
+  --chart-axis: #94a3b8;
+  --chart-cursor: rgb(255 255 255 / 0.04);
+  --chart-income: #39e58c;
+  --chart-income-top: #5ef0a8;
+  --chart-expense: #ff627d;
+  --chart-expense-top: #ff8a9d;
+  --chart-balance: #39e58c;
+}
+
+/* Light theme — selected explicitly per user; never derived from OS preference. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg-primary: #f3f5f9;
+  --color-bg-surface: #ffffff;
+  --color-bg-surface-raised: #f8fafc;
+  --color-border: #dfe5ec;
+  --color-text-primary: #172331;
+  --color-text-secondary: #56657a;
+  --color-text-muted: #66758a;
+
+  --color-income: #12834f;
+  --color-expense: #c8334f;
+  --color-savings: #176db7;
+  --color-investment: #8050c2;
+  --color-warning: #a35208;
+  --color-accent: #2563eb;
+  --color-accent-emerald: #12834f;
+  --color-accent-emerald-muted: #0f6e42;
+  --color-danger: #c8334f;
+
+  --shadow-glow-emerald: none;
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.04);
+  --shadow-md: 0 8px 24px rgb(16 24 40 / 0.1);
+
+  --color-on-accent: #08101c;
+  --color-overlay-ink: #172331;
+  --color-surface-hover: #eef2f7;
+  --color-expense-soft: #e8798c;
+  --color-bg-gradient-mid: #eef1f6;
+  --surface-card: #ffffff;
+  --surface-sidebar: #ffffff;
+  --surface-topbar: rgb(255 255 255 / 0.9);
+  --surface-auth-card: #ffffff;
+  --surface-balance: linear-gradient(145deg, #eaf7f0 0%, #ffffff 100%);
+  --color-backdrop: rgb(15 23 42 / 0.45);
+  --color-backdrop-soft: rgb(15 23 42 / 0.35);
+  --shadow-popover: 0 12px 28px rgb(16 24 40 / 0.14);
+  --shadow-fab: 0 8px 24px rgb(16 24 40 / 0.18);
+  --shadow-primary: 0 2px 8px rgb(18 131 79 / 0.18);
+  --shadow-primary-hover: 0 4px 14px rgb(18 131 79 / 0.26);
+  --glow-scale: 0.35;
+
+  --chart-grid: rgb(100 116 139 / 0.22);
+  --chart-axis: #56657a;
+  --chart-cursor: rgb(23 35 49 / 0.05);
+  --chart-income: #12834f;
+  --chart-income-top: #2fa86d;
+  --chart-expense: #c8334f;
+  --chart-expense-top: #e0607a;
+  --chart-balance: #12834f;
 }

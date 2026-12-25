@@ -6,6 +6,10 @@ import {
   requireServerSession,
   type SessionPayload,
 } from "@/lib/auth/session";
+import {
+  resolveThemePreference,
+  type ThemePreference,
+} from "@/lib/user/theme";
 
 export type CurrentUserProfile = {
   id: string;
@@ -14,6 +18,7 @@ export type CurrentUserProfile = {
   lastName: string;
   householdId: string;
   sessionVersion: number;
+  themePreference: ThemePreference;
 };
 
 export async function loadUserForSession(
@@ -32,6 +37,7 @@ export async function loadUserForSession(
     lastName: user.lastName ?? "",
     householdId: String(user.householdId),
     sessionVersion: user.sessionVersion ?? 0,
+    themePreference: resolveThemePreference(user.themePreference),
   };
 }
 

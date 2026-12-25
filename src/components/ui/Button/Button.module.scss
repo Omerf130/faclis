@@ -26,13 +26,13 @@
 }
 
 .primary {
-  background: linear-gradient(135deg, #2bc474 0%, #39e58c 100%);
+  background: var(--gradient-brand);
   color: #071810;
-  border-color: rgb(57 229 140 / 0.45);
-  box-shadow: 0 4px 18px rgb(57 229 140 / 0.2);
+  border-color: color-mix(in srgb, var(--color-accent-emerald) 45%, transparent);
+  box-shadow: var(--shadow-primary);
 
   &:not(:disabled):not([data-disabled="true"]):hover {
-    box-shadow: 0 6px 22px rgb(57 229 140 / 0.32);
+    box-shadow: var(--shadow-primary-hover);
   }
 }
 
@@ -42,8 +42,8 @@
   border-color: var(--color-border);
 
   &:not(:disabled):not([data-disabled="true"]):hover {
-    border-color: rgb(91 156 255 / 0.45);
-    background: #1e2d42;
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+    background: var(--color-surface-hover);
   }
 }
 
@@ -54,7 +54,7 @@
 
   &:not(:disabled):not([data-disabled="true"]):hover {
     color: var(--color-text-primary);
-    background: rgb(255 255 255 / 0.04);
+    background: color-mix(in srgb, var(--color-overlay-ink) 4%, transparent);
   }
 }
 

@@ -15,11 +15,7 @@ import {
   formatChartTooltipFromAgorot,
   formatChartYAxisIls,
 } from "@/lib/charts/presentation";
-import {
-  CHART_AXIS,
-  CHART_BALANCE,
-  CHART_GRID,
-} from "@/components/charts/chart-theme";
+import { useChartTheme } from "@/components/charts/chart-theme";
 import styles from "@/components/charts/Charts.module.scss";
 
 type Props = {
@@ -27,6 +23,7 @@ type Props = {
 };
 
 export function BalanceTrendChart({ data }: Props) {
+  const palette = useChartTheme();
   const chartData = data.map((d) => ({
     name: d.labelShort,
     available: agorotToChartIls(d.available),
@@ -42,19 +39,23 @@ export function BalanceTrendChart({ data }: Props) {
         >
           <defs>
             <linearGradient id="balanceFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={CHART_BALANCE} stopOpacity={0.35} />
-              <stop offset="100%" stopColor={CHART_BALANCE} stopOpacity={0} />
+              <stop
+                offset="0%"
+                stopColor={palette.balance}
+                stopOpacity={palette.balanceFillOpacity}
+              />
+              <stop offset="100%" stopColor={palette.balance} stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke={CHART_GRID} strokeDasharray="3 3" vertical={false} />
+          <CartesianGrid stroke={palette.grid} strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="name"
-            tick={{ fill: CHART_AXIS, fontSize: 11 }}
+            tick={{ fill: palette.axis, fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
-            tick={{ fill: CHART_AXIS, fontSize: 11 }}
+            tick={{ fill: palette.axis, fontSize: 11 }}
             axisLine={false}
             tickLine={false}
             tickFormatter={formatChartYAxisIls}
@@ -80,7 +81,7 @@ export function BalanceTrendChart({ data }: Props) {
           <Area
             type="monotone"
             dataKey="available"
-            stroke={CHART_BALANCE}
+            stroke={palette.balance}
             strokeWidth={2}
             fill="url(#balanceFill)"
             dot={false}

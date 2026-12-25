@@ -17,7 +17,7 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md);
-  background: rgb(57 229 140 / 0.12);
+  background: color-mix(in srgb, var(--color-accent-emerald) 12%, transparent);
   color: var(--color-accent-emerald);
 }
 
@@ -45,5 +45,5 @@
   font-weight: 600;
   text-decoration: none;
   color: rgb(8 13 24);
-  background: linear-gradient(135deg, var(--color-accent-emerald), #2dd68a);
+  background: var(--gradient-cta);
 }

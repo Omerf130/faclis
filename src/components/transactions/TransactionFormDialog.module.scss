@@ -9,7 +9,7 @@
   min-height: 40px;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background: rgb(255 255 255 / 0.03);
+  background: color-mix(in srgb, var(--color-overlay-ink) 3%, transparent);
   color: var(--color-text-secondary);
   font-size: 12px;
   font-weight: 500;
@@ -25,26 +25,26 @@
 }
 
 .kindActive.income {
-  border-color: rgb(57 229 140 / 0.45);
-  background: rgb(57 229 140 / 0.12);
+  border-color: color-mix(in srgb, var(--color-accent-emerald) 45%, transparent);
+  background: color-mix(in srgb, var(--color-accent-emerald) 12%, transparent);
   color: var(--color-income);
 }
 
 .kindActive.expense {
-  border-color: rgb(255 98 125 / 0.45);
-  background: rgb(255 98 125 / 0.12);
+  border-color: color-mix(in srgb, var(--color-expense) 45%, transparent);
+  background: color-mix(in srgb, var(--color-expense) 12%, transparent);
   color: var(--color-expense);
 }
 
 .kindActive.savings {
-  border-color: rgb(73 181 255 / 0.45);
-  background: rgb(73 181 255 / 0.12);
+  border-color: color-mix(in srgb, var(--color-savings) 45%, transparent);
+  background: color-mix(in srgb, var(--color-savings) 12%, transparent);
   color: var(--color-savings);
 }
 
 .kindActive.investment {
-  border-color: rgb(183 121 255 / 0.45);
-  background: rgb(183 121 255 / 0.12);
+  border-color: color-mix(in srgb, var(--color-investment) 45%, transparent);
+  background: color-mix(in srgb, var(--color-investment) 12%, transparent);
   color: var(--color-investment);
 }
 
@@ -60,8 +60,8 @@
   border-radius: var(--radius-md);
   font-size: 13px;
   color: var(--color-expense);
-  background: rgb(255 98 125 / 0.1);
-  border: 1px solid rgb(255 98 125 / 0.22);
+  background: color-mix(in srgb, var(--color-expense) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-expense) 22%, transparent);
 }
 
 .weeklyBlock {
@@ -72,7 +72,7 @@
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background: rgb(255 255 255 / 0.02);
+  background: color-mix(in srgb, var(--color-overlay-ink) 2%, transparent);
 }
 
 .weeklyCheck {
@@ -90,13 +90,13 @@
     margin: 0;
     border-radius: 4px;
     border: 1px solid var(--color-border);
-    background: rgb(255 255 255 / 0.04);
+    background: color-mix(in srgb, var(--color-overlay-ink) 4%, transparent);
     cursor: pointer;
     position: relative;
 
     &:checked {
-      border-color: rgb(57 229 140 / 0.55);
-      background: rgb(57 229 140 / 0.2);
+      border-color: color-mix(in srgb, var(--color-accent-emerald) 55%, transparent);
+      background: color-mix(in srgb, var(--color-accent-emerald) 20%, transparent);
     }
 
     &:checked::after {

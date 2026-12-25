@@ -12,7 +12,7 @@
   padding: var(--space-2) var(--space-4);
   padding-top: max(var(--space-2), env(safe-area-inset-top));
   border-bottom: 1px solid var(--color-border);
-  background: rgb(8 13 24 / 0.88);
+  background: var(--surface-topbar);
   backdrop-filter: blur(10px);
 }
 
@@ -115,7 +115,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgb(57 229 140 / 0.15);
+  background: color-mix(in srgb, var(--color-accent-emerald) 15%, transparent);
   color: var(--color-accent-emerald);
   font-size: 13px;
   font-weight: 600;

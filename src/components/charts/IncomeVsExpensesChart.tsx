@@ -16,12 +16,7 @@ import {
   formatChartTooltipFromAgorot,
   formatChartYAxisIls,
 } from "@/lib/charts/presentation";
-import {
-  CHART_AXIS,
-  CHART_EXPENSE,
-  CHART_GRID,
-  CHART_INCOME,
-} from "@/components/charts/chart-theme";
+import { useChartTheme } from "@/components/charts/chart-theme";
 import styles from "@/components/charts/Charts.module.scss";
 
 type Props = {
@@ -29,6 +24,7 @@ type Props = {
 };
 
 export function IncomeVsExpensesChart({ data }: Props) {
+  const palette = useChartTheme();
   const chartData = data.map((d) => ({
     name: d.labelShort,
     income: agorotToChartIls(d.income),
@@ -47,30 +43,30 @@ export function IncomeVsExpensesChart({ data }: Props) {
         >
           <defs>
             <linearGradient id="incomeBar" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#5ef0a8" />
-              <stop offset="100%" stopColor={CHART_INCOME} />
+              <stop offset="0%" stopColor={palette.incomeTop} />
+              <stop offset="100%" stopColor={palette.income} />
             </linearGradient>
             <linearGradient id="expenseBar" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ff8a9d" />
-              <stop offset="100%" stopColor={CHART_EXPENSE} />
+              <stop offset="0%" stopColor={palette.expenseTop} />
+              <stop offset="100%" stopColor={palette.expense} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke={CHART_GRID} strokeDasharray="3 3" vertical={false} />
+          <CartesianGrid stroke={palette.grid} strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="name"
-            tick={{ fill: CHART_AXIS, fontSize: 11 }}
+            tick={{ fill: palette.axis, fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
-            tick={{ fill: CHART_AXIS, fontSize: 11 }}
+            tick={{ fill: palette.axis, fontSize: 11 }}
             axisLine={false}
             tickLine={false}
             tickFormatter={formatChartYAxisIls}
             width={44}
           />
           <Tooltip
-            cursor={{ fill: "rgb(255 255 255 / 0.04)" }}
+            cursor={{ fill: palette.cursor }}
             content={({ active, payload, label }) => {
               if (!active || !payload?.length) return null;
               const row = payload[0].payload as (typeof chartData)[0];
@@ -91,7 +87,7 @@ export function IncomeVsExpensesChart({ data }: Props) {
           />
           <Legend
             formatter={(value) => (value === "income" ? "הכנסות" : "הוצאות")}
-            wrapperStyle={{ fontSize: 12, color: CHART_AXIS, paddingTop: 6 }}
+            wrapperStyle={{ fontSize: 12, color: palette.axis, paddingTop: 6 }}
           />
           <Bar
             dataKey="income"
