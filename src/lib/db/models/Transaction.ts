@@ -35,8 +35,21 @@ const TransactionSchema = new Schema(
     },
     notes: { type: String, trim: true, maxlength: 500 },
     weeklyBudgetId: { type: String, trim: true, maxlength: 64 },
+    /** Set when registered from a recurring occurrence (at most one per occurrence). */
+    recurringOccurrenceId: {
+      type: Schema.Types.ObjectId,
+      ref: "RecurringOccurrence",
+    },
   },
   { timestamps: true },
+);
+
+TransactionSchema.index(
+  { recurringOccurrenceId: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { recurringOccurrenceId: { $type: "objectId" } },
+  },
 );
 
 TransactionSchema.index({ householdId: 1, effectiveDateISO: -1 });

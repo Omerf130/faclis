@@ -19,6 +19,7 @@ import type {
   MonthlyBudgetSnapshot,
   PreviousMonthBudgetSummary,
 } from "@/lib/finance/monthly-budget-service";
+import type { UpcomingRecurringItem } from "@/lib/finance/recurring-service";
 import { WeeklyBudgetCard } from "@/components/weekly-budget/WeeklyBudgetCard";
 import { PreviousWeekNotificationBanner } from "@/components/weekly-budget/PreviousWeekNotification";
 import { DashboardMonthlyBudgetCard } from "@/components/monthly-budget/DashboardMonthlyBudgetCard";
@@ -75,6 +76,7 @@ export function DashboardView({
   monthlySnapshot,
   previousWeekNotification,
   previousMonthSummary,
+  upcomingRecurring,
   todayISO,
 }: {
   snapshot: LiveDashboardSnapshot;
@@ -83,6 +85,7 @@ export function DashboardView({
   monthlySnapshot: MonthlyBudgetSnapshot;
   previousWeekNotification: PreviousWeekNotification;
   previousMonthSummary: PreviousMonthBudgetSummary;
+  upcomingRecurring: UpcomingRecurringItem[];
   todayISO: string;
 }) {
   const availableDisplay = formatIlsFromAgorot(data.totals.availableAgorot);
@@ -292,10 +295,39 @@ export function DashboardView({
           linkLabel="לקבועות"
           className={styles.recurringSection}
         >
-          <EmptyState
-            title="אין תנועות קבועות"
-            description="תזמון תנועות חוזרות יתווסף בגרסה הבאה."
-          />
+          {upcomingRecurring.length === 0 ? (
+            <EmptyState
+              title="אין תנועות קבועות קרובות"
+              description="הגדירו תנועות קבועות כדי לראות כאן את המועדים הקרובים."
+            />
+          ) : (
+            <ul className={styles.recurringList}>
+              {upcomingRecurring.map((item) => (
+                <li key={item.key} className={styles.recurringItem}>
+                  <span
+                    className={styles.recurringDot}
+                    style={{ background: TRANSACTION_KIND_COLORS[item.kind] }}
+                    aria-hidden
+                  />
+                  <div className={styles.recurringMain}>
+                    <span className={styles.txMobileDesc}>{item.description}</span>
+                    <span className={styles.recurringMeta}>
+                      {formatTxDate(item.scheduledDateISO)}
+                      {item.pending ? (
+                        <span className={styles.recurringPending}>ממתין לאישור</span>
+                      ) : null}
+                    </span>
+                  </div>
+                  <span
+                    className={styles.amount}
+                    style={{ color: TRANSACTION_KIND_COLORS[item.kind] }}
+                  >
+                    {formatSignedAgorot(item.amountAgorot, item.kind)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </DashboardSection>
       </div>
       <DashboardMobileFab />

@@ -15,6 +15,7 @@ type FinancialMetricCardProps = {
   subtext?: string;
   isSample?: boolean;
   compact?: boolean;
+  label?: string;
 };
 
 export function FinancialMetricCard({
@@ -24,10 +25,11 @@ export function FinancialMetricCard({
   subtext,
   isSample = false,
   compact = false,
+  label: labelOverride,
 }: FinancialMetricCardProps) {
-  const label = compact
-    ? TRANSACTION_KIND_LABELS_PLURAL[kind]
-    : TRANSACTION_KIND_LABELS[kind];
+  const label =
+    labelOverride ??
+    (compact ? TRANSACTION_KIND_LABELS_PLURAL[kind] : TRANSACTION_KIND_LABELS[kind]);
 
   return (
     <Card

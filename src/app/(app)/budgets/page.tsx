@@ -11,6 +11,7 @@ import {
   isValidMonthKey,
 } from "@/lib/finance/monthly-budget-service";
 import { getServerReportingMonthKey } from "@/lib/dates/server-reporting-month";
+import { processDueRecurringSafely } from "@/lib/finance/recurring-service";
 import { WeeklyBudgetPageView } from "@/components/weekly-budget/WeeklyBudgetPageView";
 
 type Props = {
@@ -33,6 +34,7 @@ export default async function BudgetsPage({ searchParams }: Props) {
     monthParam && isValidMonthKey(monthParam)
       ? monthParam
       : await getServerReportingMonthKey();
+  await processDueRecurringSafely(user.householdId);
   const [snapshot, monthlySnapshot] = await Promise.all([
     buildWeeklyBudgetSnapshot(user.householdId, weekSundayISO, todayISO),
     buildMonthlyBudgetSnapshot(user.householdId, monthKey),

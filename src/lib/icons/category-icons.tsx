@@ -19,6 +19,11 @@ const MAP: Record<string, LucideIcon> = {
   circle: Circle,
 };
 
+/** True when `iconKey` maps to a specific (non-fallback) icon. */
+export function hasSpecificCategoryIcon(iconKey: string): boolean {
+  return iconKey !== "circle" && iconKey in MAP;
+}
+
 export function CategoryIcon({
   iconKey,
   size = 16,
