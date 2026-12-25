@@ -6,6 +6,7 @@ import {
   resolveReportingMonthKey,
 } from "@/lib/dates/reporting-month";
 import { getSessionFromRequest, SESSION_COOKIE } from "@/lib/auth/session";
+import { isPwaPublicPath } from "@/lib/pwa/public-routes";
 
 const REPORTING_MONTH_COOKIE = "reporting-month";
 const PUBLIC_PATHS = ["/login", "/register"];
@@ -24,6 +25,9 @@ function safeCallbackUrl(request: NextRequest): string {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (isPwaPublicPath(pathname)) {
+    return NextResponse.next();
+  }
   const session = await getSessionFromRequest(request);
 
   if (!isPublicPath(pathname) && !session) {

@@ -1,0 +1,130 @@
+@use "../../styles/mixins" as *;
+
+.settingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  grid-column: 1 / -1;
+}
+
+.settingsTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.settingsDescription {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  &[data-compact] {
+    width: 100%;
+    gap: var(--space-2);
+  }
+}
+
+.icon {
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.hint,
+.iosHelp,
+.status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.iosHelp {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+}
+
+.dashboardCard {
+  display: none;
+  margin-bottom: var(--space-1);
+  border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-border));
+
+  &[data-visible] {
+    @media (max-width: 767px) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+  }
+}
+
+.dashboardHead {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.dashboardIcon {
+  border-radius: var(--radius-sm);
+}
+
+.dashboardText {
+  min-width: 0;
+}
+
+.dashboardTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboardDescription {
+  margin: var(--space-1) 0 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.updateBanner {
+  position: fixed;
+  z-index: var(--z-toast, 60);
+  inset-inline: max(var(--space-3), env(safe-area-inset-left))
+    max(var(--space-3), env(safe-area-inset-right));
+  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface-raised);
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+
+  @include tablet-up {
+    inset-inline: auto var(--space-4);
+    max-width: 22rem;
+  }
+
+  &[data-standalone] {
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+}

@@ -12,6 +12,7 @@ import { Card } from "@/components/ui/Card/Card";
 import { Input } from "@/components/ui/Input/Input";
 import { PasswordField } from "@/components/ui/PasswordField/PasswordField";
 import { Button } from "@/components/ui/Button/Button";
+import { SettingsInstallSection } from "@/components/pwa/SettingsInstallSection";
 import styles from "./SettingsView.module.scss";
 
 type SettingsViewProps = {
@@ -132,6 +133,8 @@ export function SettingsView({
             </Button>
           </form>
         </Card>
+
+        <SettingsInstallSection />
       </div>
     </div>
   );

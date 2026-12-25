@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Heebo } from "next/font/google";
 import "@/styles/globals.scss";
+import { PwaInstallProvider } from "@/components/pwa/PwaInstallContext";
+import { PWA_ICON_DIR } from "@/lib/pwa/constants";
 import { THEME_BOOT_SCRIPT } from "@/lib/user/theme";
 
 const heebo = Heebo({
@@ -16,6 +18,17 @@ export const metadata: Metadata = {
     template: "%s | Faclis",
   },
   description: "מערכת פרטית לניהול הכנסות, הוצאות, חיסכון והשקעות — לכל משתמש מרחב פיננסי עצמאי.",
+  applicationName: "Faclis",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [{ url: `${PWA_ICON_DIR}/favicon.ico`, sizes: "any" }],
+    apple: [{ url: `${PWA_ICON_DIR}/apple-touch-icon.png`, sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Faclis",
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export const viewport: Viewport = {
@@ -23,6 +36,7 @@ export const viewport: Viewport = {
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,7 +50,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <PwaInstallProvider>{children}</PwaInstallProvider>
+      </body>
     </html>
   );
 }

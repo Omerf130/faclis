@@ -29,6 +29,7 @@ import { Card } from "@/components/ui/Card/Card";
 import { EmptyState } from "@/components/ui/EmptyState/EmptyState";
 import { DashboardSection } from "@/components/dashboard/DashboardSection";
 import { DashboardMobileFab } from "@/components/dashboard/DashboardMobileFab";
+import { DashboardInstallCard } from "@/components/pwa/DashboardInstallCard";
 import { TransactionKindPill } from "@/components/dashboard/TransactionKindPill";
 import { IncomeVsExpensesChart } from "@/components/charts/IncomeVsExpensesChart";
 import { ExpenseBreakdownChart } from "@/components/charts/ExpenseBreakdownChart";
@@ -106,6 +107,8 @@ export function DashboardView({
             </p>
           </div>
         </header>
+
+        <DashboardInstallCard />
 
         <PreviousWeekNotificationBanner
           notification={previousWeekNotification}
