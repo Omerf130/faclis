@@ -1,0 +1,80 @@
+@use "../../styles/mixins" as *;
+
+.content {
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-md);
+  @include focus-visible;
+}
+
+.range,
+.meta,
+.message,
+.pagination {
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+}
+
+.summary,
+.meta,
+.message,
+.pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.summary {
+  justify-content: space-between;
+  margin-block: var(--space-3) var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface-raised);
+
+  strong {
+    width: 100%;
+    font-size: 1rem;
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-3);
+  font-weight: 500;
+
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.meta {
+  grid-column: 1 / -1;
+  font-weight: 400;
+}
+
+.pagination {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.message {
+  justify-content: center;
+  padding-block: var(--space-5);
+}
+
+@media (max-width: 360px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

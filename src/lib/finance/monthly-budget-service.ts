@@ -77,6 +77,22 @@ export function isValidMonthKey(key: string): boolean {
   return parseReportingMonthKey(key) !== null;
 }
 
+type PlanValue = { enabled: boolean; amountAgorot: number };
+
+function resolvePlan(
+  override?: PlanValue | null,
+  fallback?: PlanValue | null,
+): ResolvedMonthlyPlan & { hasOverride: boolean } {
+  const value = override ?? fallback;
+  if (!value?.enabled) return { configured: false, hasOverride: !!override };
+  return {
+    configured: true,
+    amountAgorot: value.amountAgorot as Agorot,
+    source: override ? "override" : "default",
+    hasOverride: !!override,
+  };
+}
+
 export async function resolveMonthlyCategoryPlan(
   householdId: string,
   categoryId: string,
@@ -88,17 +104,7 @@ export async function resolveMonthlyCategoryPlan(
     categoryId: new mongoose.Types.ObjectId(categoryId),
     monthKey,
   }).lean();
-  if (override) {
-    if (!override.enabled) {
-      return { configured: false, hasOverride: true };
-    }
-    return {
-      configured: true,
-      amountAgorot: override.amountAgorot as Agorot,
-      source: "override",
-      hasOverride: true,
-    };
-  }
+  if (override) return resolvePlan(override);
 
   const def = await MonthlyCategoryPlanDefaultModel.findOne({
     householdId: hid(householdId),
@@ -108,15 +114,51 @@ export async function resolveMonthlyCategoryPlan(
     .sort({ effectiveFromMonthKey: -1 })
     .lean();
 
-  if (!def || !def.enabled) {
-    return { configured: false, hasOverride: false };
-  }
-  return {
-    configured: true,
-    amountAgorot: def.amountAgorot as Agorot,
-    source: "default",
-    hasOverride: false,
-  };
+  return resolvePlan(null, def);
+}
+
+/** Resolve consecutive, ascending months in bulk, including archived categories. */
+export async function resolveMonthlyPlanHistory(householdId: string, months: string[]) {
+  if (!months.length) return [];
+  await connectDatabase();
+  const household = hid(householdId);
+  const [defaults, overrides] = await Promise.all([
+    MonthlyCategoryPlanDefaultModel.aggregate<PlanValue & {
+      _id: { category: mongoose.Types.ObjectId; month: string };
+    }>([
+      { $match: { householdId: household, effectiveFromMonthKey: { $lte: months.at(-1) } } },
+      { $sort: { categoryId: 1, effectiveFromMonthKey: -1 } },
+      // Collapse all earlier changes into one opening value per category.
+      { $group: {
+        _id: { category: "$categoryId", month: { $max: ["$effectiveFromMonthKey", months[0]] } },
+        enabled: { $first: "$enabled" },
+        amountAgorot: { $first: "$amountAgorot" },
+      } },
+    ]),
+    MonthlyCategoryPlanOverrideModel.find({ householdId: household, monthKey: { $in: months } })
+      .select("categoryId monthKey enabled amountAgorot").lean(),
+  ]);
+  const changes = new Map(defaults.map((d) => [`${d._id.category}:${d._id.month}`, d]));
+  const exceptions = new Map(overrides.map((o) => [`${o.categoryId}:${o.monthKey}`, o]));
+  const ids = new Set([
+    ...defaults.map((d) => String(d._id.category)),
+    ...overrides.map((o) => String(o.categoryId)),
+  ]);
+  const categories = await CategoryModel.find({ householdId: household, _id: { $in: [...ids] } })
+    .select("nameHe archived kinds").lean();
+
+  return categories.map((category) => {
+    const categoryId = String(category._id);
+    const plans = new Map<string, ResolvedMonthlyPlan>();
+    let fallback: PlanValue | undefined;
+    for (const month of months) {
+      const key = `${categoryId}:${month}`;
+      fallback = changes.get(key) ?? fallback;
+      const resolved = resolvePlan(exceptions.get(key), fallback);
+      if (resolved.configured) plans.set(month, resolved);
+    }
+    return { categoryId, nameHe: category.nameHe, archived: category.archived, kinds: category.kinds, plans };
+  });
 }
 
 async function sumByCategoryMonth(

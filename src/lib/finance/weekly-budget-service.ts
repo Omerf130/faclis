@@ -56,6 +56,22 @@ function hid(householdId: string) {
   return new mongoose.Types.ObjectId(householdId);
 }
 
+type BudgetValue = { budgetAgorot: number };
+
+function resolveBudget(
+  override?: BudgetValue | null,
+  fallback?: BudgetValue | null,
+): ResolvedWeeklyBudget & { hasOverride: boolean } {
+  const value = override ?? fallback;
+  if (!value) return { configured: false, hasOverride: false };
+  return {
+    configured: true,
+    budgetAgorot: value.budgetAgorot as Agorot,
+    source: override ? "override" : "default",
+    hasOverride: !!override,
+  };
+}
+
 export async function resolveWeeklyBudget(
   householdId: string,
   weekSundayISO: string,
@@ -65,14 +81,7 @@ export async function resolveWeeklyBudget(
     householdId: hid(householdId),
     weekSundayISO,
   }).lean();
-  if (override) {
-    return {
-      configured: true,
-      budgetAgorot: override.budgetAgorot as Agorot,
-      source: "override",
-      hasOverride: true,
-    };
-  }
+  if (override) return resolveBudget(override);
 
   const defaultRow = await WeeklyBudgetDefaultModel.findOne({
     householdId: hid(householdId),
@@ -81,15 +90,35 @@ export async function resolveWeeklyBudget(
     .sort({ effectiveFromWeekSunday: -1 })
     .lean();
 
-  if (!defaultRow) {
-    return { configured: false, hasOverride: false };
+  return resolveBudget(null, defaultRow);
+}
+
+/** Consecutive Sundays, oldest first. Overrides never replace the running default. */
+export async function resolveWeeklyBudgetHistory(householdId: string, sundays: string[]) {
+  const result = new Map<string, ResolvedWeeklyBudget>();
+  if (!sundays.length) return result;
+  await connectDatabase();
+  const household = hid(householdId);
+  const [defaults, overrides] = await Promise.all([
+    WeeklyBudgetDefaultModel.aggregate<BudgetValue & { _id: string }>([
+      { $match: { householdId: household, effectiveFromWeekSunday: { $lte: sundays.at(-1) } } },
+      { $sort: { effectiveFromWeekSunday: -1 } },
+      { $group: {
+        _id: { $max: ["$effectiveFromWeekSunday", sundays[0]] },
+        budgetAgorot: { $first: "$budgetAgorot" },
+      } },
+    ]),
+    WeeklyBudgetOverrideModel.find({ householdId: household, weekSundayISO: { $in: sundays } })
+      .select("weekSundayISO budgetAgorot").lean(),
+  ]);
+  const changes = new Map(defaults.map((d) => [d._id, d]));
+  const exceptions = new Map(overrides.map((o) => [o.weekSundayISO, o]));
+  let fallback: BudgetValue | undefined;
+  for (const sunday of sundays) {
+    fallback = changes.get(sunday) ?? fallback;
+    result.set(sunday, resolveBudget(exceptions.get(sunday), fallback));
   }
-  return {
-    configured: true,
-    budgetAgorot: defaultRow.budgetAgorot as Agorot,
-    source: "default",
-    hasOverride: false,
-  };
+  return result;
 }
 
 export async function loadAssignedForWeek(

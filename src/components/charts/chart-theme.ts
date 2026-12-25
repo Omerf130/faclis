@@ -14,6 +14,10 @@ export type ChartPalette = {
   expenseTop: string;
   balance: string;
   balanceFillOpacity: number;
+  savings: string;
+  investment: string;
+  remaining: string;
+  zeroLine: string;
 };
 
 export const CHART_PALETTES: Record<ThemePreference, ChartPalette> = {
@@ -27,6 +31,10 @@ export const CHART_PALETTES: Record<ThemePreference, ChartPalette> = {
     expenseTop: "#ff8a9d",
     balance: "#39e58c",
     balanceFillOpacity: 0.35,
+    savings: "#49b5ff",
+    investment: "#b779ff",
+    remaining: "#39e58c",
+    zeroLine: "#94a3b8",
   },
   light: {
     grid: "rgb(100 116 139 / 0.22)",
@@ -38,6 +46,10 @@ export const CHART_PALETTES: Record<ThemePreference, ChartPalette> = {
     expenseTop: "#e0607a",
     balance: "#12834f",
     balanceFillOpacity: 0.22,
+    savings: "#176db7",
+    investment: "#8050c2",
+    remaining: "#12834f",
+    zeroLine: "#56657a",
   },
 };
 

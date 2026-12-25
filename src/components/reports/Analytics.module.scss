@@ -1,0 +1,170 @@
+@use "../../styles/mixins" as *;
+
+.metrics {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+
+  > :first-child:nth-last-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  @include desktop-up {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    > :first-child:nth-last-child(3) {
+      grid-column: auto;
+    }
+  }
+}
+
+.distribution,
+.breakdown {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    padding: var(--space-2) var(--space-1);
+    color: var(--color-text-primary);
+    text-align: start;
+    font-size: inherit;
+
+    svg {
+      flex-shrink: 0;
+      color: var(--color-text-secondary);
+    }
+    &:hover {
+      background: color-mix(in srgb, var(--color-accent-emerald) 8%, transparent);
+    }
+    @include focus-visible;
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
+
+.distribution {
+  max-height: 252px;
+  overflow-y: auto;
+
+  button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1);
+  }
+}
+
+.track,
+.sources {
+  display: block;
+  grid-column: 1 / -1;
+  height: 7px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-border);
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+  }
+}
+
+.sources {
+  height: 14px;
+  background: var(--color-text-secondary);
+  > span {
+    background: var(--color-expense);
+    border-radius: 0;
+  }
+}
+
+.sourceLabels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+
+  li::before {
+    content: "";
+    display: inline-block;
+    margin-inline-end: var(--space-2);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-text-secondary);
+  }
+  li:first-child::before {
+    background: var(--color-expense);
+  }
+}
+
+.breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--color-border);
+    gap: var(--space-1);
+
+    @include desktop-up {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      align-items: center;
+    }
+  }
+
+  button {
+    font-weight: 600;
+  }
+  button svg:last-child {
+    margin-inline-start: auto;
+  }
+  dl {
+    display: grid;
+    margin: 0;
+    gap: var(--space-2);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    > div:last-child {
+      grid-column: span 2;
+    }
+    @include tablet-up {
+      grid-template-columns: 1fr 0.8fr 0.6fr 1.1fr 1.5fr;
+      > div:last-child {
+        grid-column: auto;
+      }
+    }
+  }
+  dt {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+  }
+  dd {
+    margin: 2px 0 0;
+    font-weight: 500;
+  }
+  [data-tone="positive"], [data-kind="income"] { color: var(--color-income); }
+  [data-tone="negative"], [data-kind="expense"] { color: var(--color-expense); }
+  [data-kind="savings"] { color: var(--color-savings); }
+  [data-kind="investment"] { color: var(--color-investment); }
+}
+
+.rank {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  min-width: 1.25em;
+}
