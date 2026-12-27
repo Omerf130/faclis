@@ -29,19 +29,29 @@ function buildMonthOptions(anchor: ReportingMonth) {
   return options;
 }
 
-export function MonthSelector() {
+type MonthSelectorProps = {
+  layout?: "inline" | "mobileBar";
+};
+
+export function MonthSelector({ layout = "inline" }: MonthSelectorProps) {
   const { month, monthKey, setMonth, goToPreviousMonth, goToNextMonth } =
     useReportingMonth();
 
   const options = useMemo(() => buildMonthOptions(month), [month]);
 
   const label = formatReportingMonthLabel(month);
+  const navSize = layout === "mobileBar" ? "md" : "sm";
 
   return (
-    <nav className={styles.monthSelector} aria-label="בחירת חודש דיווח">
+    <nav
+      className={styles.monthSelector}
+      data-layout={layout === "mobileBar" ? "mobile-bar" : undefined}
+      aria-label="בחירת חודש דיווח"
+    >
       <IconButton
         label="חודש קודם"
-        size="sm"
+        size={navSize}
+        className={layout === "mobileBar" ? styles.touchNav : undefined}
         onClick={goToPreviousMonth}
         type="button"
       >
@@ -88,7 +98,8 @@ export function MonthSelector() {
 
       <IconButton
         label="חודש הבא"
-        size="sm"
+        size={navSize}
+        className={layout === "mobileBar" ? styles.touchNav : undefined}
         onClick={goToNextMonth}
         type="button"
       >

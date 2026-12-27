@@ -5,6 +5,7 @@ import { ReportingMonthProvider } from "@/components/providers/ReportingMonthPro
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { MobileNavProvider } from "@/components/shell/MobileNav/MobileNavProvider";
 import { AppShell } from "@/components/shell/AppShell/AppShell";
+import { AppUpdateProvider } from "@/components/pwa/AppUpdateContext";
 import { TransactionDialogProvider } from "@/components/transactions/TransactionDialogProvider";
 import type { ThemePreference } from "@/lib/user/theme";
 
@@ -27,11 +28,13 @@ export function ShellProviders({
     <ThemeProvider initialTheme={themePreference}>
       <ReportingMonthProvider serverMonthKey={serverMonthKey}>
         <TransactionDialogProvider>
-          <MobileNavProvider>
-            <AppShell accountLabel={accountLabel} avatarInitials={avatarInitials}>
-              {children}
-            </AppShell>
-          </MobileNavProvider>
+          <AppUpdateProvider>
+            <MobileNavProvider>
+              <AppShell accountLabel={accountLabel} avatarInitials={avatarInitials}>
+                {children}
+              </AppShell>
+            </MobileNavProvider>
+          </AppUpdateProvider>
         </TransactionDialogProvider>
       </ReportingMonthProvider>
     </ThemeProvider>

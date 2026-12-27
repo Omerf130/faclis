@@ -10,7 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { mobileNavDrawerMotion } from "@/components/shell/MobileNav/mobile-nav-motion";
 import { X, Plus } from "lucide-react";
 import { MAIN_NAV_ITEMS } from "@/config/navigation";
 import { AppLink } from "@/components/shell/AppLink";
@@ -49,6 +50,8 @@ export function MobileNavProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const drawerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
+  const drawerMotion = mobileNavDrawerMotion(reduceMotion);
 
   const close = useCallback(() => setIsOpen(false), []);
   const open = useCallback(() => setIsOpen(true), []);
@@ -85,10 +88,10 @@ export function MobileNavProvider({ children }: { children: ReactNode }) {
               type="button"
               className={styles.overlay}
               aria-label="סגירת תפריט"
-              initial={{ opacity: 0 }}
+              initial={{ opacity: reduceMotion ? 1 : 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
+              exit={{ opacity: reduceMotion ? 1 : 0 }}
+              transition={drawerMotion.overlay}
               onClick={close}
             />
             <motion.aside
@@ -98,10 +101,10 @@ export function MobileNavProvider({ children }: { children: ReactNode }) {
               aria-label="ניווט ראשי"
               tabIndex={-1}
               ref={drawerRef}
-              initial={{ x: "100%" }}
+              initial={drawerMotion.drawerInitial}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 420, damping: 38 }}
+              exit={drawerMotion.drawerExit}
+              transition={drawerMotion.drawer}
             >
               <div className={styles.drawerHeader}>
                 <span className={styles.brand}>Faclis</span>

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PwaUpdateBanner } from "@/components/pwa/PwaUpdateBanner";
+import { AppUpdateDialog } from "@/components/pwa/AppUpdateDialog";
 import { Sidebar } from "@/components/shell/Sidebar/Sidebar";
 import { Topbar } from "@/components/shell/Topbar/Topbar";
 import styles from "./AppShell.module.scss";
@@ -23,7 +23,7 @@ export function AppShell({
         <main className={styles.main} id="main-content">
           {children}
         </main>
-        <PwaUpdateBanner />
+        <AppUpdateDialog />
       </div>
     </div>
   );

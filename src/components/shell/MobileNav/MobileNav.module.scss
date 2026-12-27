@@ -1,5 +1,12 @@
 @use "../../../styles/mixins" as *;
 
+.trigger button {
+  @media (max-width: 767px) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 .trigger {
   display: inline-flex;
 

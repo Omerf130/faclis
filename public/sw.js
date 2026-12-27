@@ -3,7 +3,7 @@
  * Faclis PWA service worker — online-first, no financial or authenticated caching.
  * Precache list must stay in sync with src/lib/pwa/constants.ts documentation.
  */
-const CACHE = "faclis-pwa-shell-v1";
+const CACHE = "faclis-pwa-shell-v2";
 const PRECACHE = [
   "/offline.html",
   "/faclis-icons/icon-192.png",

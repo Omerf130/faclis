@@ -1,3 +1,5 @@
+import { RELEASE_JSON_PATH } from "@/lib/release/release-update";
+
 /** Approved public assets — must match public/sw.js precache list. */
 export const PWA_ICON_DIR = "/faclis-icons";
 export const PWA_OFFLINE_URL = "/offline.html";
@@ -13,5 +15,6 @@ export const PWA_PUBLIC_PATH_PREFIXES = ["/faclis-icons/"] as const;
 export const PWA_PUBLIC_EXACT = [
   PWA_SW_URL,
   PWA_OFFLINE_URL,
+  RELEASE_JSON_PATH,
   ...PWA_MANIFEST_PATHS,
 ] as const;

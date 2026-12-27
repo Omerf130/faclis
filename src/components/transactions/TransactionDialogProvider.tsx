@@ -34,6 +34,7 @@ type TxDialogContextValue = {
 };
 
 const TxDialogContext = createContext<TxDialogContextValue | null>(null);
+const FinancialUiDeferralContext = createContext(false);
 
 export function TransactionDialogProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -75,10 +76,13 @@ export function TransactionDialogProvider({ children }: { children: ReactNode })
     [],
   );
 
+  const deferUpdates = mode !== "closed";
+
   return (
-    <TxDialogContext.Provider value={value}>
-      {children}
-      <TransactionFormDialog
+    <FinancialUiDeferralContext.Provider value={deferUpdates}>
+      <TxDialogContext.Provider value={value}>
+        {children}
+        <TransactionFormDialog
         open={mode !== "closed"}
         mode={mode === "edit" ? "edit" : "create"}
         initial={editing}
@@ -86,9 +90,15 @@ export function TransactionDialogProvider({ children }: { children: ReactNode })
         createOptions={mode === "create" ? createOptions : null}
         onClose={close}
         onSuccess={onSuccess}
-      />
-    </TxDialogContext.Provider>
+        />
+      </TxDialogContext.Provider>
+    </FinancialUiDeferralContext.Provider>
   );
+}
+
+/** True while a transaction create/edit dialog is open — defer update prompts. */
+export function useOptionalFinancialUiDeferral(): boolean {
+  return useContext(FinancialUiDeferralContext);
 }
 
 export function useTransactionDialog(): TxDialogContextValue {

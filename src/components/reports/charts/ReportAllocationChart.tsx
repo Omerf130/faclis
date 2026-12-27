@@ -11,6 +11,7 @@ import {
   YAxis,
 } from "recharts";
 import type { AllocationMonth } from "@/lib/reports/report-aggregation";
+import { allocationChartYDomainTop } from "@/lib/charts/allocation-chart-layout";
 import { formatChartTooltipFromAgorot } from "@/lib/charts/presentation";
 import { useChartTheme, type ChartPalette } from "@/components/charts/chart-theme";
 import styles from "@/components/charts/Charts.module.scss";
@@ -53,15 +54,18 @@ export function ReportAllocationChart({ data }: { data: AllocationMonth[] }) {
         }
       : { name: m.labelShort, expensePct: 0, savingsPct: 0, investmentPct: 0, remainingPct: 0, month: m },
   );
-  const maxPct = Math.max(100, ...data.map((m) => (m.state === "deficit" ? m.outgoingPct : 0)));
-  const top = Math.ceil((maxPct * 1.12) / 25) * 25;
+  const maxOutgoingPct = Math.max(
+    0,
+    ...data.map((m) => (m.state === "deficit" ? m.outgoingPct : 0)),
+  );
+  const top = allocationChartYDomainTop(maxOutgoingPct);
   const ticks = Array.from({ length: top / 25 + 1 }, (_, i) => i * 25);
   const barSize = data.length === 1 ? 64 : 28;
 
   return (
     <div className={styles.chartWrap}>
       <ResponsiveContainer width="100%" height={260}>
-        <BarChart data={chartData} margin={{ top: 8, right: 8, left: 2, bottom: 0 }}>
+        <BarChart data={chartData} margin={{ top: 16, right: 12, left: 2, bottom: 0 }}>
           <CartesianGrid stroke={palette.grid} strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="name"
@@ -82,7 +86,13 @@ export function ReportAllocationChart({ data }: { data: AllocationMonth[] }) {
             y={100}
             stroke={palette.zeroLine}
             strokeDasharray="4 3"
-            label={{ value: "100% מההכנסה", fill: palette.axis, fontSize: 10, position: "insideTopRight" }}
+            label={{
+              value: "100% מההכנסה",
+              fill: palette.axis,
+              fontSize: 10,
+              position: "insideRight",
+              offset: 6,
+            }}
           />
           <Tooltip
             cursor={{ fill: palette.cursor }}

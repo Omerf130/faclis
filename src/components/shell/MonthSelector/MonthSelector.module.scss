@@ -2,6 +2,26 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
+
+  &[data-layout="mobile-bar"] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    gap: var(--space-2);
+  }
+}
+
+.touchNav {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.monthSelector[data-layout="mobile-bar"] .periodButton {
+  justify-self: center;
+  width: 100%;
+  max-width: 16rem;
+  text-align: center;
 }
 
 .periodButton {
@@ -19,8 +39,13 @@
   max-width: 12rem;
 }
 
+.monthSelector[data-layout="mobile-bar"] .periodLabel {
+  max-width: none;
+  font-size: 14px;
+}
+
 @media (max-width: 479px) {
-  .monthSelector {
+  .monthSelector:not([data-layout="mobile-bar"]) {
     max-width: min(100%, 11.5rem);
   }
 

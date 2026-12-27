@@ -23,40 +23,48 @@ export function Topbar({ accountLabel, avatarInitials }: TopbarProps) {
   const { openCreate } = useTransactionDialog();
 
   return (
-    <header className={styles.topbar}>
-      <div className={styles.start}>
-        <MobileNavTrigger />
-        {showTitle ? (
-          <h1 className={styles.title}>{pageTitle}</h1>
-        ) : (
-          <span className={styles.titlePlaceholder} aria-hidden />
-        )}
-      </div>
-
-      <div className={styles.end}>
-        <MonthSelector />
-        <Button
-          variant="primary"
-          size="sm"
-          className={styles.newTx}
-          onClick={() => openCreate()}
-        >
-          <Plus size={16} aria-hidden />
-          תנועה חדשה
-        </Button>
-        <ThemeToggle />
-        <div className={styles.profile} aria-label="פרופיל משתמש">
-          <span className={styles.avatar} aria-hidden>
-            {avatarInitials}
-          </span>
-          <span className={styles.profileName}>{accountLabel}</span>
+    <div className={styles.topbarWrap}>
+      <header className={styles.topbar}>
+        <div className={styles.start}>
+          <MobileNavTrigger />
+          {showTitle ? (
+            <h1 className={styles.title}>{pageTitle}</h1>
+          ) : (
+            <span className={styles.titlePlaceholder} aria-hidden />
+          )}
         </div>
-        <form action={logoutAction}>
-          <Button variant="ghost" size="sm" type="submit">
-            יציאה
+
+        <div className={styles.end}>
+          <div className={styles.desktopMonth}>
+            <MonthSelector layout="inline" />
+          </div>
+          <Button
+            variant="primary"
+            size="sm"
+            className={styles.newTx}
+            onClick={() => openCreate()}
+          >
+            <Plus size={16} aria-hidden />
+            תנועה חדשה
           </Button>
-        </form>
+          <ThemeToggle />
+          <div className={styles.profile} aria-label="פרופיל משתמש">
+            <span className={styles.avatar} aria-hidden>
+              {avatarInitials}
+            </span>
+            <span className={styles.profileName}>{accountLabel}</span>
+          </div>
+          <form action={logoutAction}>
+            <Button variant="ghost" size="sm" type="submit" className={styles.logoutBtn}>
+              יציאה
+            </Button>
+          </form>
+        </div>
+      </header>
+
+      <div className={styles.mobileMonthRow}>
+        <MonthSelector layout="mobileBar" />
       </div>
-    </header>
+    </div>
   );
 }

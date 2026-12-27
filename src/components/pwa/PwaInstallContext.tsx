@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { PWA_INSTALL_DISMISS_KEY, PWA_SW_URL } from "@/lib/pwa/constants";
+import { PWA_INSTALL_DISMISS_KEY } from "@/lib/pwa/constants";
 import { isIosDevice, isMobileViewport, isStandaloneDisplay } from "@/lib/pwa/platform";
 
 type BeforeInstallPromptEvent = Event & {
@@ -27,8 +27,6 @@ export type PwaInstallContextValue = {
   promptInstall: () => Promise<"accepted" | "dismissed" | "unavailable">;
   dismissDashboardSuggestion: () => void;
   showDashboardSuggestion: boolean;
-  updateAvailable: boolean;
-  applyUpdate: () => void;
 };
 
 const PwaInstallContext = createContext<PwaInstallContextValue | null>(null);
@@ -83,9 +81,6 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
 
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
-  const [updateAvailable, setUpdateAvailable] = useState(false);
-  const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null);
-
   useEffect(() => {
     document.documentElement.dataset.standalone = standalone ? "true" : "false";
   }, [standalone]);
@@ -104,34 +99,6 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
     return () => {
       window.removeEventListener("beforeinstallprompt", onBip);
       window.removeEventListener("appinstalled", onInstalled);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
-
-    let cancelled = false;
-    navigator.serviceWorker
-      .register(PWA_SW_URL, { scope: "/", updateViaCache: "none" })
-      .then((registration) => {
-        if (cancelled) return;
-        const watch = (worker: ServiceWorker | null) => {
-          if (!worker) return;
-          worker.addEventListener("statechange", () => {
-            if (worker.state === "installed" && navigator.serviceWorker.controller) {
-              setWaitingWorker(worker);
-              setUpdateAvailable(true);
-            }
-          });
-        };
-        watch(registration.installing);
-        watch(registration.waiting);
-        registration.addEventListener("updatefound", () => watch(registration.installing));
-      })
-      .catch(() => {});
-
-    return () => {
-      cancelled = true;
     };
   }, []);
 
@@ -155,17 +122,6 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
     window.dispatchEvent(new Event(DISMISS_CHANGE_EVENT));
   }, []);
 
-  const applyUpdate = useCallback(() => {
-    waitingWorker?.postMessage({ type: "SKIP_WAITING" });
-    navigator.serviceWorker.addEventListener(
-      "controllerchange",
-      () => {
-        window.location.reload();
-      },
-      { once: true },
-    );
-  }, [waitingWorker]);
-
   const canPrompt = Boolean(deferred) || (isIos && !standalone);
   const showDashboardSuggestion = ready && !standalone && !installed && !dismissed && mobile;
 
@@ -179,8 +135,6 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
       promptInstall,
       dismissDashboardSuggestion,
       showDashboardSuggestion,
-      updateAvailable,
-      applyUpdate,
     }),
     [
       ready,
@@ -191,8 +145,6 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
       promptInstall,
       dismissDashboardSuggestion,
       showDashboardSuggestion,
-      updateAvailable,
-      applyUpdate,
     ],
   );
 
